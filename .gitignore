@@ -1,4 +1,5 @@
 # Ignore unecessary files
+.gitignore
 claudeInstructions.txt
 BUILD-UCRT64.md
 /.claude/
