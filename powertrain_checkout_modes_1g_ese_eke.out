@@ -1,0 +1,827 @@
+ > Eigenvalue and Frequency in component system
+ -----------------------------------------------------
+      Mode      Frequency    Eigenvalue   Circ.Freq.
+ -----------------------------------------------------
+             1  4.3830E+000  0.0000E+000  0.0000E+000
+             2  5.2170E+000  0.0000E+000  0.0000E+000
+             3  8.0690E+000  0.0000E+000  0.0000E+000
+             4  9.5240E+000  0.0000E+000  0.0000E+000
+             5  1.0360E+001  0.0000E+000  0.0000E+000
+             6  1.1470E+001  0.0000E+000  0.0000E+000
+             7  1.2070E+001  0.0000E+000  0.0000E+000
+             8  1.2210E+001  0.0000E+000  0.0000E+000
+             9  1.3700E+001  0.0000E+000  0.0000E+000
+            10  1.5170E+001  0.0000E+000  0.0000E+000
+            11  1.8090E+001  0.0000E+000  0.0000E+000
+            12  1.9810E+001  0.0000E+000  0.0000E+000
+            13  2.0660E+001  0.0000E+000  0.0000E+000
+            14  2.3670E+001  0.0000E+000  0.0000E+000
+            15  2.7300E+001  0.0000E+000  0.0000E+000
+            16  3.3730E+001  0.0000E+000  0.0000E+000
+            17  4.1240E+001  0.0000E+000  0.0000E+000
+            18  4.1250E+001  0.0000E+000  0.0000E+000
+            19  4.4610E+001  0.0000E+000  0.0000E+000
+            20  4.8000E+001  0.0000E+000  0.0000E+000
+            21  5.2140E+001  0.0000E+000  0.0000E+000
+            22  5.3950E+001  0.0000E+000  0.0000E+000
+            23  6.2410E+001  0.0000E+000  0.0000E+000
+            24  6.5640E+001  0.0000E+000  0.0000E+000
+            25  7.1980E+001  0.0000E+000  0.0000E+000
+            26  7.5940E+001  0.0000E+000  0.0000E+000
+            27  7.9310E+001  0.0000E+000  0.0000E+000
+            28  9.0310E+001  0.0000E+000  0.0000E+000
+            29  9.3070E+001  0.0000E+000  0.0000E+000
+            30  9.4090E+001  0.0000E+000  0.0000E+000
+            31  9.7210E+001  0.0000E+000  0.0000E+000
+            32  9.9330E+001  0.0000E+000  0.0000E+000
+            33  1.0060E+002  0.0000E+000  0.0000E+000
+            34  1.0170E+002  0.0000E+000  0.0000E+000
+            35  1.0730E+002  0.0000E+000  0.0000E+000
+            36  1.1480E+002  0.0000E+000  0.0000E+000
+            37  1.1910E+002  0.0000E+000  0.0000E+000
+            38  1.2030E+002  0.0000E+000  0.0000E+000
+            39  1.2270E+002  0.0000E+000  0.0000E+000
+            40  1.2740E+002  0.0000E+000  0.0000E+000
+            41  1.2890E+002  0.0000E+000  0.0000E+000
+
+ Print of Partsum rule: ESE_SUM
+ ========================================================================
+ > Element Strain Energy: Mode 1 frequency 4.3830E+000
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          3.27036E-010  0.00
+  ISOACCOND       2.12373E-006  0.00
+  ISOMIDSHIP      1.72277E-003  0.30
+  ISOENGINE       4.78455E-001  95.70
+  ISORADTOP       2.07987E-003  0.40
+  ENGINELEG       1.69481E-003  0.30
+  LIFTHANGER      1.17121E-003  0.20
+  ISORADBOTTOM    9.63249E-004  0.20
+  ISOSURGETANK    6.52621E-006  0.00
+  DRIVELINE       1.30956E-002  2.60
+  ISORADCORE      2.01841E-004  0.00
+  RADIATOR        5.77765E-004  0.10
+  SURGETANK       2.94083E-005  0.00
+
+ > Element Strain Energy: Mode 2 frequency 5.2170E+000
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          3.52552E-016  0.00
+  ISOACCOND       2.59172E-012  0.00
+  SURGETANK       2.05491E-011  0.00
+  RADIATOR        4.58024E-010  0.00
+  ISORADBOTTOM    9.11091E-010  0.00
+  LIFTHANGER      1.38799E-009  0.00
+  ENGINELEG       1.47523E-009  0.00
+  ISORADTOP       1.76735E-009  0.00
+  ISOSURGETANK    4.28184E-012  0.00
+  ISORADCORE      1.39079E-010  0.00
+  DRIVELINE       3.77825E-005  0.00
+  ISOENGINE       2.99394E-007  0.00
+  ISOMIDSHIP      4.99962E-001  100.00
+
+ > Element Strain Energy: Mode 3 frequency 8.0690E+000
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          9.61906E-010  0.00
+  ISOACCOND       2.29658E-005  0.00
+  SURGETANK       9.98126E-005  0.00
+  ENGINELEG       5.85552E-004  0.10
+  RADIATOR        2.81801E-003  0.60
+  ISORADBOTTOM    6.50260E-003  1.30
+  ISORADTOP       1.18426E-002  2.40
+  LIFTHANGER      1.21749E-002  2.40
+  ISOSURGETANK    1.31687E-005  0.00
+  ISORADCORE      7.29211E-004  0.10
+  DRIVELINE       6.13224E-002  12.30
+  ISOMIDSHIP      3.10955E-002  6.20
+  ISOENGINE       3.72793E-001  74.60
+
+ > Element Strain Energy: Mode 4 frequency 9.5240E+000
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          4.38550E-009  0.00
+  SURGETANK       4.13784E-004  0.10
+  ISOACCOND       4.15109E-004  0.10
+  ISOSURGETANK    3.47562E-005  0.00
+  ISORADCORE      1.49692E-003  0.30
+  DRIVELINE       3.31804E-003  0.70
+  LIFTHANGER      3.77311E-003  0.80
+  ISORADBOTTOM    3.83587E-003  0.80
+  ENGINELEG       1.09999E-002  2.20
+  ISORADTOP       1.57957E-002  3.20
+  RADIATOR        1.61499E-002  3.20
+  ISOMIDSHIP      1.89634E-003  0.40
+  ISOENGINE       4.41871E-001  88.40
+
+ > Element Strain Energy: Mode 5 frequency 1.0360E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.07859E-008  0.00
+  ISOACCOND       1.71579E-004  0.00
+  LIFTHANGER      7.81683E-004  0.20
+  SURGETANK       1.20505E-003  0.20
+  ISORADTOP       1.44023E-003  0.30
+  ISOSURGETANK    1.97662E-004  0.00
+  ISORADCORE      1.89249E-003  0.40
+  DRIVELINE       2.12094E-003  0.40
+  ISORADBOTTOM    9.73156E-003  1.90
+  RADIATOR        1.44145E-002  2.90
+  ENGINELEG       2.07837E-002  4.20
+  ISOMIDSHIP      8.97271E-004  0.20
+  ISOENGINE       4.46363E-001  89.30
+
+ > Element Strain Energy: Mode 6 frequency 1.1470E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          8.57379E-009  0.00
+  ISOACCOND       2.73233E-005  0.00
+  SURGETANK       3.41857E-004  0.10
+  ENGINELEG       2.50416E-003  0.50
+  LIFTHANGER      6.50182E-003  1.30
+  RADIATOR        8.94817E-003  1.80
+  ISORADTOP       1.09907E-002  2.20
+  ISORADBOTTOM    3.04201E-002  6.10
+  ISOSURGETANK    3.73727E-005  0.00
+  ISORADCORE      1.80261E-003  0.40
+  DRIVELINE       5.34029E-002  10.70
+  ISOMIDSHIP      4.54773E-004  0.10
+  ISOENGINE       3.84568E-001  76.90
+
+ > Element Strain Energy: Mode 7 frequency 1.2070E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.88892E-008  0.00
+  SURGETANK       1.01801E-003  0.20
+  LIFTHANGER      1.71671E-003  0.30
+  ISORADTOP       3.56953E-003  0.70
+  ENGINELEG       4.48881E-003  0.90
+  ISOACCOND       4.48884E-003  0.90
+  ISORADBOTTOM    1.66476E-002  3.30
+  ISOSURGETANK    1.69498E-004  0.00
+  ISORADCORE      1.72753E-003  0.30
+  DRIVELINE       1.74965E-002  3.50
+  RADIATOR        1.13005E-001  22.60
+  ISOMIDSHIP      1.03636E-002  2.10
+  ISOENGINE       3.25308E-001  65.10
+
+ > Element Strain Energy: Mode 8 frequency 1.2210E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          2.46765E-008  0.00
+  SURGETANK       2.73180E-004  0.10
+  ENGINELEG       1.29658E-003  0.30
+  ISORADBOTTOM    1.67981E-003  0.30
+  ISOSURGETANK    4.06424E-005  0.00
+  ISORADCORE      9.57444E-004  0.20
+  DRIVELINE       3.51702E-003  0.70
+  LIFTHANGER      4.81862E-003  1.00
+  ISOACCOND       1.37015E-002  2.70
+  ISORADTOP       2.11394E-002  4.20
+  ISOMIDSHIP      2.00716E-003  0.40
+  ISOENGINE       1.31142E-001  26.20
+  RADIATOR        3.19427E-001  63.90
+
+ > Element Strain Energy: Mode 9 frequency 1.3700E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          7.95197E-009  0.00
+  ISOACCOND       5.15777E-004  0.10
+  SURGETANK       2.23942E-003  0.40
+  ENGINELEG       2.61003E-003  0.50
+  ISOSURGETANK    3.56828E-004  0.10
+  DRIVELINE       2.86464E-003  0.60
+  ISORADCORE      7.29560E-003  1.50
+  ISOMIDSHIP      1.89071E-003  0.40
+  ISOENGINE       3.52550E-002  7.10
+  RADIATOR        4.18783E-002  8.40
+  ISORADBOTTOM    1.01634E-001  20.30
+  ISORADTOP       1.12336E-001  22.50
+  LIFTHANGER      1.91124E-001  38.20
+
+ > Element Strain Energy: Mode 10 frequency 1.5170E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          2.54510E-008  0.00
+  ISOACCOND       1.87074E-003  0.40
+  ENGINELEG       4.00076E-003  0.80
+  ISOMIDSHIP      1.13487E-004  0.00
+  ISOENGINE       1.88858E-002  3.80
+  ISORADBOTTOM    2.10854E-002  4.20
+  SURGETANK       3.36028E-002  6.70
+  LIFTHANGER      3.75232E-002  7.50
+  DRIVELINE       2.44203E-004  0.00
+  ISOSURGETANK    5.13864E-003  1.00
+  ISORADCORE      4.98852E-002  10.00
+  ISORADTOP       1.45068E-001  29.00
+  RADIATOR        1.82581E-001  36.50
+
+ > Element Strain Energy: Mode 11 frequency 1.8090E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.98378E-008  0.00
+  ISOACCOND       3.34280E-005  0.00
+  SURGETANK       9.71480E-003  1.90
+  ENGINELEG       1.00035E-002  2.00
+  LIFTHANGER      2.13002E-002  4.30
+  ISOMIDSHIP      4.05147E-004  0.10
+  ISOENGINE       2.44337E-002  4.90
+  ISOSURGETANK    1.78556E-003  0.40
+  DRIVELINE       4.67176E-003  0.90
+  ISORADCORE      3.74258E-002  7.50
+  ISORADBOTTOM    3.85610E-002  7.70
+  RADIATOR        1.06146E-001  21.20
+  ISORADTOP       2.45519E-001  49.10
+
+ > Element Strain Energy: Mode 12 frequency 1.9810E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.21013E-007  0.00
+  ISOACCOND       1.98539E-004  0.00
+  DRIVELINE       1.42895E-003  0.30
+  ISOSURGETANK    4.53814E-003  0.90
+  ISORADCORE      2.08981E-002  4.20
+  LIFTHANGER      2.86119E-002  5.70
+  SURGETANK       3.21718E-002  6.40
+  ISOMIDSHIP      1.30979E-003  0.30
+  ISOENGINE       3.57583E-002  7.20
+  ENGINELEG       6.08920E-002  12.20
+  ISORADTOP       7.42908E-002  14.90
+  ISORADBOTTOM    9.37102E-002  18.70
+  RADIATOR        1.46191E-001  29.20
+
+ > Element Strain Energy: Mode 13 frequency 2.0660E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          5.62632E-008  0.00
+  ISOACCOND       3.84346E-004  0.10
+  LIFTHANGER      6.26517E-003  1.30
+  ISORADTOP       8.22478E-003  1.60
+  ISOMIDSHIP      1.12081E-004  0.00
+  ISOENGINE       9.69382E-003  1.90
+  ENGINELEG       1.52296E-002  3.00
+  DRIVELINE       6.20665E-004  0.10
+  ISOSURGETANK    6.34029E-003  1.30
+  ISORADCORE      2.59856E-002  5.20
+  SURGETANK       3.98532E-002  8.00
+  RADIATOR        1.56078E-001  31.20
+  ISORADBOTTOM    2.31212E-001  46.20
+
+ > Element Strain Energy: Mode 14 frequency 2.3670E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.34718E-007  0.00
+  ISOACCOND       9.30711E-005  0.00
+  SURGETANK       5.08279E-003  1.00
+  ISORADTOP       7.94229E-003  1.60
+  ENGINELEG       1.15053E-002  2.30
+  LIFTHANGER      1.85593E-002  3.70
+  ISOSURGETANK    3.69152E-004  0.10
+  DRIVELINE       2.33687E-003  0.50
+  ISORADCORE      1.90014E-002  3.80
+  ISOMIDSHIP      1.69358E-004  0.00
+  ISOENGINE       2.12068E-002  4.20
+  RADIATOR        8.05019E-002  16.10
+  ISORADBOTTOM    3.33232E-001  66.60
+
+ > Element Strain Energy: Mode 15 frequency 2.7300E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          3.13031E-008  0.00
+  ISOACCOND       1.98923E-003  0.40
+  ISOMIDSHIP      8.60218E-005  0.00
+  ISOENGINE       2.40759E-003  0.50
+  ISORADTOP       1.11888E-002  2.20
+  ENGINELEG       1.14780E-002  2.30
+  LIFTHANGER      1.67708E-002  3.40
+  DRIVELINE       1.64143E-004  0.00
+  ISOSURGETANK    3.83529E-003  0.80
+  ISORADCORE      3.17511E-002  6.40
+  SURGETANK       3.17566E-002  6.40
+  ISORADBOTTOM    1.57558E-001  31.50
+  RADIATOR        2.31014E-001  46.20
+
+ > Element Strain Energy: Mode 16 frequency 3.3730E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.53905E-008  0.00
+  ISOMIDSHIP      1.66681E-005  0.00
+  ISOENGINE       6.25348E-005  0.00
+  ISOACCOND       2.48006E-003  0.50
+  ENGINELEG       7.04655E-003  1.40
+  LIFTHANGER      2.44899E-002  4.90
+  ISORADTOP       2.92513E-002  5.90
+  DRIVELINE       8.50884E-007  0.00
+  ISOSURGETANK    1.81015E-002  3.60
+  ISORADCORE      3.41164E-002  6.80
+  ISORADBOTTOM    5.38944E-002  10.80
+  SURGETANK       1.08818E-001  21.80
+  RADIATOR        2.21722E-001  44.30
+
+ > Element Strain Energy: Mode 17 frequency 4.1240E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.03920E-011  0.00
+  ISOACCOND       3.62385E-008  0.00
+  ISORADTOP       1.09270E-006  0.00
+  LIFTHANGER      2.51419E-006  0.00
+  SURGETANK       6.31742E-006  0.00
+  ENGINELEG       1.39808E-005  0.00
+  ISORADBOTTOM    1.50203E-005  0.00
+  RADIATOR        6.74475E-005  0.00
+  ISOSURGETANK    9.20916E-008  0.00
+  ISORADCORE      1.49573E-005  0.00
+  DRIVELINE       1.80246E-001  36.00
+  ISOENGINE       2.04616E-004  0.00
+  ISOMIDSHIP      3.19428E-001  63.90
+
+ > Element Strain Energy: Mode 18 frequency 4.1250E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.39676E-011  0.00
+  ISOACCOND       2.87528E-008  0.00
+  SURGETANK       3.74641E-007  0.00
+  ENGINELEG       1.03800E-006  0.00
+  LIFTHANGER      8.41165E-006  0.00
+  RADIATOR        1.73041E-005  0.00
+  ISORADTOP       1.78203E-005  0.00
+  ISORADBOTTOM    2.80946E-005  0.00
+  ISOSURGETANK    1.37547E-008  0.00
+  ISORADCORE      5.42353E-006  0.00
+  DRIVELINE       1.80560E-001  36.10
+  ISOENGINE       1.01443E-004  0.00
+  ISOMIDSHIP      3.19260E-001  63.90
+
+ > Element Strain Energy: Mode 19 frequency 4.4610E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          4.26886E-007  0.00
+  ISOMIDSHIP      8.72058E-006  0.00
+  ISOENGINE       1.01351E-004  0.00
+  ENGINELEG       4.83050E-004  0.10
+  ISOACCOND       6.69345E-004  0.10
+  LIFTHANGER      1.03799E-002  2.10
+  SURGETANK       2.91073E-002  5.80
+  ISORADTOP       3.40354E-002  6.80
+  ISORADBOTTOM    4.23524E-002  8.50
+  DRIVELINE       1.10477E-005  0.00
+  ISOSURGETANK    1.39615E-003  0.30
+  ISORADCORE      5.07204E-002  10.10
+  RADIATOR        3.30735E-001  66.10
+
+ > Element Strain Energy: Mode 20 frequency 4.8000E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.88055E-008  0.00
+  ISOMIDSHIP      6.69910E-006  0.00
+  ISOENGINE       4.79089E-005  0.00
+  ISOACCOND       3.03390E-004  0.10
+  ISORADTOP       3.72957E-003  0.70
+  LIFTHANGER      4.42013E-003  0.90
+  ENGINELEG       6.36296E-003  1.30
+  ISORADBOTTOM    2.10056E-002  4.20
+  DRIVELINE       1.67995E-005  0.00
+  ISOSURGETANK    2.82428E-003  0.60
+  ISORADCORE      3.30101E-002  6.60
+  SURGETANK       2.01243E-001  40.20
+  RADIATOR        2.27030E-001  45.40
+
+ > Element Strain Energy: Mode 21 frequency 5.2140E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          4.14195E-008  0.00
+  ISOMIDSHIP      5.06535E-007  0.00
+  ISOENGINE       2.30389E-005  0.00
+  ISOACCOND       3.07888E-004  0.10
+  ENGINELEG       4.89626E-004  0.10
+  LIFTHANGER      3.30810E-003  0.70
+  ISORADTOP       5.15640E-003  1.00
+  ISORADBOTTOM    1.82356E-002  3.60
+  SURGETANK       2.51506E-002  5.00
+  DRIVELINE       3.28310E-006  0.00
+  ISOSURGETANK    3.08812E-004  0.10
+  ISORADCORE      1.37117E-001  27.40
+  RADIATOR        3.09899E-001  62.00
+
+ > Element Strain Energy: Mode 22 frequency 5.3950E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.22691E-008  0.00
+  ISOMIDSHIP      9.06805E-007  0.00
+  ISOENGINE       4.71036E-005  0.00
+  ISOACCOND       5.01241E-004  0.10
+  ENGINELEG       1.78882E-003  0.40
+  LIFTHANGER      1.00201E-002  2.00
+  ISORADTOP       2.21082E-002  4.40
+  ISORADBOTTOM    2.76245E-002  5.50
+  SURGETANK       5.45811E-002  10.90
+  DRIVELINE       5.71245E-006  0.00
+  ISOSURGETANK    7.80574E-004  0.20
+  ISORADCORE      6.37410E-002  12.70
+  RADIATOR        3.18801E-001  63.80
+
+ > Element Strain Energy: Mode 23 frequency 6.2410E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          4.46430E-008  0.00
+  ISOMIDSHIP      5.47057E-008  0.00
+  ISOENGINE       4.21657E-005  0.00
+  ISOACCOND       2.61322E-004  0.10
+  LIFTHANGER      3.18870E-003  0.60
+  ENGINELEG       5.33635E-003  1.10
+  ISORADTOP       7.39565E-003  1.50
+  ISORADBOTTOM    4.89860E-002  9.80
+  DRIVELINE       1.77673E-006  0.00
+  ISOSURGETANK    9.70196E-004  0.20
+  ISORADCORE      5.66972E-002  11.30
+  SURGETANK       1.27539E-001  25.50
+  RADIATOR        2.49581E-001  49.90
+
+ > Element Strain Energy: Mode 24 frequency 6.5640E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          9.51749E-008  0.00
+  ISOMIDSHIP      6.21418E-009  0.00
+  ISOENGINE       8.42617E-006  0.00
+  ISOACCOND       8.11591E-004  0.20
+  ENGINELEG       2.32460E-003  0.50
+  LIFTHANGER      4.46797E-003  0.90
+  ISORADTOP       1.26951E-002  2.50
+  ISORADBOTTOM    1.36790E-002  2.70
+  SURGETANK       4.89221E-002  9.80
+  DRIVELINE       1.88994E-007  0.00
+  ISOSURGETANK    3.88424E-004  0.10
+  ISORADCORE      7.73605E-002  15.50
+  RADIATOR        3.39342E-001  67.90
+
+ > Element Strain Energy: Mode 25 frequency 7.1980E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          5.20490E-007  0.00
+  ISOMIDSHIP      2.68529E-009  0.00
+  ISOENGINE       5.16767E-006  0.00
+  ISOACCOND       2.14403E-004  0.00
+  ENGINELEG       7.26536E-004  0.10
+  ISORADTOP       2.32167E-003  0.50
+  LIFTHANGER      4.62409E-003  0.90
+  SURGETANK       4.78132E-003  1.00
+  ISORADBOTTOM    1.18665E-002  2.40
+  DRIVELINE       2.82599E-007  0.00
+  ISOSURGETANK    1.70537E-004  0.00
+  ISORADCORE      1.05571E-001  21.10
+  RADIATOR        3.69718E-001  73.90
+
+ > Element Strain Energy: Mode 26 frequency 7.5940E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.37320E-007  0.00
+  ISOMIDSHIP      9.87445E-010  0.00
+  ISOENGINE       6.52747E-006  0.00
+  ISOACCOND       4.43762E-004  0.10
+  ENGINELEG       9.04139E-004  0.20
+  LIFTHANGER      9.96119E-004  0.20
+  ISORADTOP       3.66305E-003  0.70
+  ISORADBOTTOM    1.40251E-002  2.80
+  SURGETANK       1.81648E-002  3.60
+  DRIVELINE       3.76757E-007  0.00
+  ISOSURGETANK    9.24538E-005  0.00
+  ISORADCORE      3.20525E-002  6.40
+  RADIATOR        4.29651E-001  85.90
+
+ > Element Strain Energy: Mode 27 frequency 7.9310E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          3.15652E-007  0.00
+  ISOMIDSHIP      1.40303E-009  0.00
+  ISOENGINE       1.34778E-005  0.00
+  ISOACCOND       4.31178E-004  0.10
+  ISORADTOP       6.58538E-004  0.10
+  LIFTHANGER      7.63893E-004  0.20
+  ENGINELEG       1.51068E-003  0.30
+  ISORADBOTTOM    2.29243E-002  4.60
+  DRIVELINE       8.27258E-007  0.00
+  ISOSURGETANK    1.15563E-003  0.20
+  ISORADCORE      3.42458E-002  6.80
+  SURGETANK       4.40883E-002  8.80
+  RADIATOR        3.94207E-001  78.80
+
+ > Element Strain Energy: Mode 28 frequency 9.0310E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.44884E-007  0.00
+  ISOMIDSHIP      8.86907E-012  0.00
+  ISOENGINE       2.41223E-006  0.00
+  LIFTHANGER      8.70007E-005  0.00
+  ENGINELEG       1.64673E-004  0.00
+  ISORADTOP       2.35637E-004  0.00
+  ISOACCOND       8.27650E-004  0.20
+  ISORADBOTTOM    1.15945E-003  0.20
+  SURGETANK       1.31630E-002  2.60
+  DRIVELINE       4.84671E-008  0.00
+  ISOSURGETANK    2.70248E-004  0.10
+  ISORADCORE      4.95933E-002  9.90
+  RADIATOR        4.34496E-001  86.90
+
+ > Element Strain Energy: Mode 29 frequency 9.3070E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          2.60990E-008  0.00
+  ISOMIDSHIP      1.18281E-011  0.00
+  ISOENGINE       1.14932E-006  0.00
+  ENGINELEG       3.56996E-004  0.10
+  ISORADTOP       5.35492E-004  0.10
+  ISORADBOTTOM    2.07195E-003  0.40
+  LIFTHANGER      2.35995E-003  0.50
+  ISOACCOND       3.08080E-003  0.60
+  DRIVELINE       1.31983E-007  0.00
+  ISOSURGETANK    1.15726E-003  0.20
+  ISORADCORE      6.58514E-002  13.20
+  SURGETANK       1.77673E-001  35.50
+  RADIATOR        2.46912E-001  49.40
+
+ > Element Strain Energy: Mode 30 frequency 9.4090E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          8.36598E-008  0.00
+  ISOMIDSHIP      2.93468E-010  0.00
+  ISOENGINE       3.50481E-005  0.00
+  ENGINELEG       1.12819E-003  0.20
+  ISORADBOTTOM    4.60352E-003  0.90
+  ISOACCOND       7.78299E-003  1.60
+  LIFTHANGER      1.35890E-002  2.70
+  ISORADTOP       1.38111E-002  2.80
+  DRIVELINE       3.97446E-007  0.00
+  ISOSURGETANK    5.94554E-003  1.20
+  ISORADCORE      3.99555E-002  8.00
+  SURGETANK       1.04835E-001  21.00
+  RADIATOR        3.08314E-001  61.70
+
+ > Element Strain Energy: Mode 31 frequency 9.7210E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          3.22607E-008  0.00
+  ISOMIDSHIP      3.61746E-011  0.00
+  ISOENGINE       3.06326E-006  0.00
+  ENGINELEG       1.04235E-004  0.00
+  ISORADBOTTOM    9.75432E-004  0.20
+  ISORADTOP       2.28727E-003  0.50
+  LIFTHANGER      3.33160E-003  0.70
+  DRIVELINE       2.26577E-008  0.00
+  ISOSURGETANK    3.53349E-004  0.10
+  ISORADCORE      7.71363E-003  1.50
+  ISOACCOND       1.17730E-002  2.40
+  SURGETANK       1.61627E-002  3.20
+  RADIATOR        4.57296E-001  91.50
+
+ > Element Strain Energy: Mode 32 frequency 9.9330E+001
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          2.24966E-007  0.00
+  ISOMIDSHIP      1.43755E-009  0.00
+  ISOENGINE       6.29830E-005  0.00
+  ENGINELEG       2.16970E-003  0.40
+  LIFTHANGER      5.63308E-003  1.10
+  ISORADTOP       7.65813E-003  1.50
+  ISORADBOTTOM    1.02397E-002  2.00
+  ISOACCOND       1.86238E-002  3.70
+  DRIVELINE       6.32533E-007  0.00
+  ISOSURGETANK    2.45000E-003  0.50
+  ISORADCORE      3.47047E-002  6.90
+  SURGETANK       8.14194E-002  16.30
+  RADIATOR        3.37038E-001  67.40
+
+ > Element Strain Energy: Mode 33 frequency 1.0060E+002
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          5.53668E-008  0.00
+  ISOMIDSHIP      3.60303E-010  0.00
+  ISOENGINE       2.18511E-006  0.00
+  ENGINELEG       2.29157E-004  0.00
+  ISORADTOP       1.65290E-003  0.30
+  LIFTHANGER      4.26159E-003  0.90
+  ISORADBOTTOM    8.01205E-003  1.60
+  ISOACCOND       1.39159E-002  2.80
+  SURGETANK       6.78091E-002  13.60
+  DRIVELINE       3.32455E-007  0.00
+  ISOSURGETANK    6.45977E-004  0.10
+  ISORADCORE      7.32726E-002  14.70
+  RADIATOR        3.30198E-001  66.00
+
+ > Element Strain Energy: Mode 34 frequency 1.0170E+002
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.99305E-008  0.00
+  ISOMIDSHIP      1.79579E-010  0.00
+  ISOENGINE       1.74510E-005  0.00
+  LIFTHANGER      6.97444E-005  0.00
+  ISORADTOP       2.75767E-004  0.10
+  ENGINELEG       4.19226E-004  0.10
+  SURGETANK       5.90876E-004  0.10
+  DRIVELINE       6.21915E-008  0.00
+  ISOSURGETANK    2.62462E-005  0.00
+  ISORADCORE      1.05734E-003  0.20
+  ISORADBOTTOM    1.31178E-003  0.30
+  ISOACCOND       1.06252E-001  21.30
+  RADIATOR        3.89979E-001  78.00
+
+ > Element Strain Energy: Mode 35 frequency 1.0730E+002
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          3.28285E-007  0.00
+  ISOMIDSHIP      2.60241E-008  0.00
+  ISOENGINE       1.20634E-003  0.20
+  LIFTHANGER      4.14067E-003  0.80
+  ISOACCOND       7.21615E-003  1.40
+  SURGETANK       1.77476E-002  3.50
+  ISORADTOP       2.46041E-002  4.90
+  DRIVELINE       5.41343E-006  0.00
+  ISOSURGETANK    7.53805E-004  0.20
+  ISORADCORE      3.19801E-002  6.40
+  ENGINELEG       3.27301E-002  6.50
+  ISORADBOTTOM    5.38332E-002  10.80
+  RADIATOR        3.25782E-001  65.20
+
+ > Element Strain Energy: Mode 36 frequency 1.1480E+002
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.69350E-007  0.00
+  ISOMIDSHIP      2.81005E-008  0.00
+  ISOENGINE       1.99731E-004  0.00
+  ISOACCOND       3.13539E-004  0.10
+  ENGINELEG       6.00136E-003  1.20
+  ISORADBOTTOM    1.00758E-002  2.00
+  ISORADTOP       1.04109E-002  2.10
+  LIFTHANGER      2.01730E-002  4.00
+  DRIVELINE       3.99362E-006  0.00
+  ISOSURGETANK    6.33277E-003  1.30
+  ISORADCORE      6.17266E-002  12.30
+  SURGETANK       1.83745E-001  36.70
+  RADIATOR        2.01017E-001  40.20
+
+ > Element Strain Energy: Mode 37 frequency 1.1910E+002
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          1.85468E-007  0.00
+  ISOMIDSHIP      4.02382E-008  0.00
+  ISOENGINE       5.46488E-005  0.00
+  ISOACCOND       6.21365E-004  0.10
+  ENGINELEG       1.86600E-003  0.40
+  ISORADBOTTOM    3.39735E-003  0.70
+  DRIVELINE       5.82495E-006  0.00
+  ISOSURGETANK    4.92435E-004  0.10
+  ISORADCORE      1.11500E-002  2.20
+  SURGETANK       4.01860E-002  8.00
+  ISORADTOP       7.99960E-002  16.00
+  RADIATOR        8.89555E-002  17.80
+  LIFTHANGER      2.73275E-001  54.70
+
+ > Element Strain Energy: Mode 38 frequency 1.2030E+002
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          2.37948E-007  0.00
+  ISOMIDSHIP      5.37995E-008  0.00
+  ISOENGINE       3.65470E-004  0.10
+  ISOACCOND       5.83097E-003  1.20
+  ENGINELEG       1.03258E-002  2.10
+  ISORADBOTTOM    1.85246E-002  3.70
+  ISORADTOP       1.98448E-002  4.00
+  DRIVELINE       6.34933E-006  0.00
+  ISOSURGETANK    2.16151E-003  0.40
+  ISORADCORE      1.99584E-002  4.00
+  LIFTHANGER      6.17046E-002  12.30
+  SURGETANK       9.51147E-002  19.00
+  RADIATOR        2.66163E-001  53.20
+
+ > Element Strain Energy: Mode 39 frequency 1.2270E+002
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          4.79711E-008  0.00
+  ISOMIDSHIP      2.05318E-007  0.00
+  ISOENGINE       4.26790E-005  0.00
+  ENGINELEG       1.26686E-003  0.30
+  ISOACCOND       1.48796E-003  0.30
+  ISORADBOTTOM    3.15091E-003  0.60
+  DRIVELINE       2.21512E-005  0.00
+  ISOSURGETANK    2.19392E-004  0.00
+  ISORADCORE      2.74174E-002  5.50
+  SURGETANK       4.19196E-002  8.40
+  ISORADTOP       7.77434E-002  15.50
+  LIFTHANGER      1.46830E-001  29.40
+  RADIATOR        1.99899E-001  40.00
+
+ > Element Strain Energy: Mode 40 frequency 1.2740E+002
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          6.88674E-008  0.00
+  ISOMIDSHIP      2.30533E-007  0.00
+  ISOENGINE       3.65469E-005  0.00
+  ENGINELEG       1.03343E-003  0.20
+  ISOACCOND       1.98486E-003  0.40
+  ISORADBOTTOM    2.48642E-003  0.50
+  LIFTHANGER      4.71409E-002  9.40
+  SURGETANK       5.81023E-002  11.60
+  DRIVELINE       2.17090E-005  0.00
+  ISOSURGETANK    8.83371E-004  0.20
+  ISORADCORE      5.97360E-002  11.90
+  ISORADTOP       6.42410E-002  12.80
+  RADIATOR        2.64333E-001  52.90
+
+ > Element Strain Energy: Mode 41 frequency 1.2890E+002
+ -----------------------------------------------------
+  Element set      Eng.       % (num)         %
+ -----------------------------------------------------
+
+  ISOCAC          4.63085E-008  0.00
+  ISOMIDSHIP      8.43779E-008  0.00
+  ISOENGINE       1.74777E-007  0.00
+  ENGINELEG       9.91042E-006  0.00
+  ISOACCOND       2.13781E-005  0.00
+  ISORADBOTTOM    2.36834E-005  0.00
+  SURGETANK       7.54675E-003  1.50
+  DRIVELINE       7.65220E-006  0.00
+  ISOSURGETANK    1.99075E-004  0.00
+  ISORADCORE      1.34744E-002  2.70
+  LIFTHANGER      1.52356E-002  3.00
+  ISORADTOP       2.10932E-002  4.20
+  RADIATOR        4.42388E-001  88.50
+

@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<wxsmith>
+	<object class="wxPanel" name="SettingsPanelTicker">
+		<id_arg>0</id_arg>
+		<object class="wxBoxSizer" variable="BoxSizer1" member="no">
+			<orient>wxVERTICAL</orient>
+			<object class="sizeritem">
+				<object class="wxStaticBoxSizer" variable="StaticBoxSizer1" member="no">
+					<label>Vertical Labels</label>
+					<orient>wxVERTICAL</orient>
+					<object class="sizeritem">
+						<object class="wxBoxSizer" variable="BoxSizer2" member="no">
+							<orient>wxVERTICAL</orient>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer14" member="no">
+									<object class="sizeritem">
+										<object class="wxCheckBox" name="ID_CHECKBOX5" variable="CheckBoxAxisLabelSide" member="yes">
+											<label>Axis Label</label>
+											<handler function="OnCheckBoxAxisLabelSideClick" entry="EVT_CHECKBOX" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+									<object class="sizeritem">
+										<object class="wxTextCtrl" name="ID_TEXTCTRL1" variable="TextCtrlAxisLabelSide" member="yes">
+											<value>Text</value>
+											<tooltip>Label of Side Axis</tooltip>
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>1</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxSpinCtrl" name="ID_SPINCTRL9" variable="SpinCtrlLabelSideFontSize" member="yes">
+											<value>0</value>
+											<size>88,-1</size>
+											<tooltip>Font size of Axis Label</tooltip>
+											<handler function="OnSpinCtrlLabelSideFontSizeChange" entry="EVT_SPINCTRL" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer4" member="no" />
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer5" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT1" variable="StaticText1" member="yes">
+											<label>Ticker Font height:</label>
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxSpinCtrl" name="ID_SPINCTRL1" variable="SpinCtrlSideFontSize" member="yes">
+											<value>0</value>
+											<size>88,-1</size>
+											<tooltip>Font size of Axis Tickers</tooltip>
+											<handler function="OnSpinCtrlSideFontSizeChange" entry="EVT_SPINCTRL" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer6" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT2" variable="StaticText2" member="yes">
+											<label>Extra padding left/right:</label>
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxSpinCtrl" name="ID_SPINCTRL2" variable="SpinCtrlSideExtraPadding" member="yes">
+											<value>0</value>
+											<size>88,-1</size>
+											<handler function="OnSpinCtrlSideExtraPaddingChange" entry="EVT_SPINCTRL" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizerLogScale" member="yes">
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer12" member="no">
+											<object class="sizeritem">
+												<object class="wxCheckBox" name="ID_CHECKBOX3" variable="CheckBoxLogScale" member="yes">
+													<label>Logarithmic Scale</label>
+													<handler function="OnCheckBoxLogScaleClick" entry="EVT_CHECKBOX" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizerLogScaleUnits" member="no">
+											<object class="sizeritem">
+												<object class="wxStaticText" name="ID_STATICTEXT7" variable="StaticTextUnits" member="yes">
+													<label>Units:</label>
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+											<object class="sizeritem">
+												<object class="wxRadioButton" name="ID_RADIOBUTTON1" variable="RadioButtonUnitNormal" member="yes">
+													<label>Intrinsic</label>
+													<style>wxRB_GROUP</style>
+													<handler function="OnRadioButtonUnitNormalSelect" entry="EVT_RADIOBUTTON" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+											<object class="sizeritem">
+												<object class="wxRadioButton" name="ID_RADIOBUTTON2" variable="RadioButtonUnitScientific" member="yes">
+													<label>Sci</label>
+													<handler function="OnRadioButtonUnitScientificSelect" entry="EVT_RADIOBUTTON" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+											<object class="sizeritem">
+												<object class="wxRadioButton" name="ID_RADIOBUTTON3" variable="RadioButtonUnitDB" member="yes">
+													<label>dB</label>
+													<handler function="OnRadioButtonUnitDBSelect" entry="EVT_RADIOBUTTON" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+						</object>
+						<flag>wxALL|wxEXPAND</flag>
+					</object>
+				</object>
+				<flag>wxALL|wxEXPAND</flag>
+				<border>2</border>
+			</object>
+			<object class="sizeritem">
+				<object class="wxStaticBoxSizer" variable="StaticBoxSizer2" member="no">
+					<label>Bottom Labels</label>
+					<orient>wxVERTICAL</orient>
+					<object class="sizeritem">
+						<object class="wxBoxSizer" variable="BoxSizer3" member="no">
+							<orient>wxVERTICAL</orient>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer13" member="no">
+									<object class="sizeritem">
+										<object class="wxCheckBox" name="ID_CHECKBOX4" variable="CheckBoxAxisLabelBottom" member="yes">
+											<label>Axis Label</label>
+											<handler function="OnCheckBoxAxisLabelBottomClick" entry="EVT_CHECKBOX" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+									<object class="sizeritem">
+										<object class="wxTextCtrl" name="ID_TEXTCTRL2" variable="TextCtrlAxisLabelBottom" member="yes">
+											<value>Text</value>
+											<tooltip>Label of Bottom Axis</tooltip>
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>1</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxSpinCtrl" name="ID_SPINCTRL8" variable="SpinCtrlLabelBottomFontSize" member="yes">
+											<value>0</value>
+											<size>88,-1</size>
+											<tooltip>Font size of Axis Label</tooltip>
+											<handler function="OnSpinCtrlLabelBottomFontSizeChange" entry="EVT_SPINCTRL" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer7" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT4" variable="StaticText4" member="yes">
+											<label>Ticker Font height:</label>
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxSpinCtrl" name="ID_SPINCTRL3" variable="SpinCtrlBottomFontSize" member="yes">
+											<value>0</value>
+											<size>88,-1</size>
+											<tooltip>Font size of Axis Tickers</tooltip>
+											<handler function="OnSpinCtrlBottomFontSizeChange" entry="EVT_SPINCTRL" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer8" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT5" variable="StaticText5" member="yes">
+											<label>Extra padding top/bottom:</label>
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxSpinCtrl" name="ID_SPINCTRL4" variable="SpinCtrlBottomExtraPadding" member="yes">
+											<value>0</value>
+											<size>88,-1</size>
+											<handler function="OnSpinCtrlBottomExtraPaddingChange" entry="EVT_SPINCTRL" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer9" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT6" variable="StaticText6" member="yes">
+											<label>Significant digits:</label>
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxSpinCtrl" name="ID_SPINCTRL5" variable="SpinCtrlBottomDigits" member="yes">
+											<value>0</value>
+											<size>88,-1</size>
+											<handler function="OnSpinCtrlBottomDigitsChange" entry="EVT_SPINCTRL" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer10" member="no">
+									<object class="sizeritem">
+										<object class="wxCheckBox" name="ID_CHECKBOX1" variable="CheckBoxBottomSkipEvery" member="yes">
+											<label>Skip labels every:</label>
+											<handler function="OnCheckBoxBottomSkipEveryClick" entry="EVT_CHECKBOX" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxSpinCtrl" name="ID_SPINCTRL6" variable="SpinCtrlBottomSkipEvery" member="yes">
+											<value>0</value>
+											<size>88,-1</size>
+											<handler function="OnSpinCtrlBottomSkipEveryChange" entry="EVT_SPINCTRL" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer11" member="no">
+									<object class="spacer">
+										<flag>wxALL|wxEXPAND</flag>
+										<size>16,-1</size>
+									</object>
+									<object class="sizeritem">
+										<object class="wxCheckBox" name="ID_CHECKBOX2" variable="CheckBoxBottomSkipNbLabels" member="yes">
+											<label>Skip only if total nb of labels exceed:</label>
+											<handler function="OnCheckBoxBottomSkipNbLabelsClick" entry="EVT_CHECKBOX" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxSpinCtrl" name="ID_SPINCTRL7" variable="SpinCtrlBottomSkipNbLabels" member="yes">
+											<value>0</value>
+											<size>88,-1</size>
+											<handler function="OnSpinCtrlBottomSkipNbLabelsChange" entry="EVT_SPINCTRL" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+						</object>
+						<flag>wxALL|wxEXPAND</flag>
+					</object>
+				</object>
+				<flag>wxALL</flag>
+				<border>2</border>
+			</object>
+		</object>
+	</object>
+</wxsmith>

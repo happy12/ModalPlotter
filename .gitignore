@@ -1,0 +1,9 @@
+# Ignore unecessary files
+claudeInstructions.txt
+BUILD-UCRT64.md
+/.claude/
+/bin/
+/obj/
+/doxygen/
+/obj/
+/wx_pch.h.gch/

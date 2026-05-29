@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<wxsmith>
+	<object class="wxPanel" name="PanelInputs">
+		<size>264,1200</size>
+		<id_arg>0</id_arg>
+		<style>wxNO_BORDER|wxVSCROLL|wxHSCROLL|wxCLIP_CHILDREN|wxFULL_REPAINT_ON_RESIZE</style>
+		<object class="wxBoxSizer" variable="BoxSizerMain" member="yes">
+			<orient>wxVERTICAL</orient>
+			<object class="sizeritem">
+				<object class="wxBoxSizer" variable="BoxSizerTop" member="no">
+					<orient>wxVERTICAL</orient>
+					<object class="sizeritem">
+						<object class="wxPanel" name="ID_PANEL1" subclass="PanelInputsFile" variable="PanelFile" member="yes">
+							<size>200,100</size>
+							<style>wxNO_BORDER|wxCLIP_CHILDREN|wxFULL_REPAINT_ON_RESIZE</style>
+						</object>
+						<flag>wxALL</flag>
+					</object>
+				</object>
+				<flag>wxALL|wxEXPAND</flag>
+			</object>
+			<object class="sizeritem">
+				<object class="wxBoxSizer" variable="BoxSizerMid" member="no">
+					<orient>wxVERTICAL</orient>
+					<object class="sizeritem">
+						<object class="wxPanel" name="ID_PANEL2" subclass="PanelInputsLists" variable="PanelLists" member="yes">
+							<size>200,100</size>
+							<style>wxNO_BORDER|wxCLIP_CHILDREN|wxFULL_REPAINT_ON_RESIZE</style>
+						</object>
+						<flag>wxALL</flag>
+					</object>
+				</object>
+				<flag>wxALL|wxEXPAND</flag>
+			</object>
+			<object class="sizeritem">
+				<object class="wxBoxSizer" variable="BoxSizerBottom" member="no">
+					<orient>wxVERTICAL</orient>
+					<object class="sizeritem">
+						<object class="wxPanel" name="ID_PANEL3" subclass="PanelInputsHighlight" variable="PanelHighlight" member="yes">
+							<size>200,100</size>
+							<style>wxNO_BORDER|wxCLIP_CHILDREN|wxFULL_REPAINT_ON_RESIZE</style>
+						</object>
+						<flag>wxALL</flag>
+					</object>
+				</object>
+				<flag>wxALL|wxEXPAND</flag>
+			</object>
+		</object>
+	</object>
+</wxsmith>

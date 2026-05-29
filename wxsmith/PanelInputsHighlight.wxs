@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<wxsmith>
+	<object class="wxPanel" name="PanelInputsHighlight">
+		<id_arg>0</id_arg>
+		<style>wxCLIP_CHILDREN|wxFULL_REPAINT_ON_RESIZE</style>
+		<object class="wxBoxSizer" variable="BoxSizer1" member="no">
+			<orient>wxVERTICAL</orient>
+			<object class="sizeritem">
+				<object class="wxStaticBoxSizer" variable="StaticBoxSizer1" member="no">
+					<label>Highlight</label>
+					<orient>wxVERTICAL</orient>
+					<object class="sizeritem">
+						<object class="wxBoxSizer" variable="BoxSizer6" member="no">
+							<orient>wxVERTICAL</orient>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer2" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT1" variable="StaticText1" member="yes">
+											<label>Type:</label>
+										</object>
+										<flag>wxLEFT|wxEXPAND</flag>
+										<border>2</border>
+									</object>
+									<object class="spacer">
+										<flag>wxALL|wxEXPAND</flag>
+										<option>1</option>
+										<size>2,-1</size>
+									</object>
+									<object class="sizeritem">
+										<object class="wxTextCtrl" name="ID_TEXTCTRL1" variable="TextCtrlHLtype" member="yes">
+											<value>Text</value>
+											<size>200,-1</size>
+											<style>wxTE_READONLY</style>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+								<option>1</option>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer3" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT2" variable="StaticText2" member="yes">
+											<label>Component:</label>
+										</object>
+										<flag>wxLEFT|wxEXPAND</flag>
+										<border>2</border>
+									</object>
+									<object class="spacer">
+										<flag>wxALL|wxEXPAND</flag>
+										<option>1</option>
+										<size>2,-1</size>
+									</object>
+									<object class="sizeritem">
+										<object class="wxTextCtrl" name="ID_TEXTCTRL2" variable="TextCtrlHLcomponent" member="yes">
+											<value>Text</value>
+											<size>200,-1</size>
+											<style>wxTE_READONLY</style>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+								<option>1</option>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer4" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT3" variable="StaticText3" member="yes">
+											<label>Frequency:</label>
+										</object>
+										<flag>wxLEFT|wxEXPAND</flag>
+										<border>2</border>
+									</object>
+									<object class="spacer">
+										<flag>wxALL|wxEXPAND</flag>
+										<option>1</option>
+										<size>2,-1</size>
+									</object>
+									<object class="sizeritem">
+										<object class="wxTextCtrl" name="ID_TEXTCTRL3" variable="TextCtrlHLfreq" member="yes">
+											<value>Text</value>
+											<size>200,-1</size>
+											<style>wxTE_READONLY</style>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+								<option>1</option>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer5" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT4" variable="StaticText4" member="yes">
+											<label>% of Energy:</label>
+										</object>
+										<flag>wxLEFT|wxEXPAND</flag>
+										<border>2</border>
+									</object>
+									<object class="spacer">
+										<flag>wxALL|wxEXPAND</flag>
+										<option>1</option>
+										<size>2,-1</size>
+									</object>
+									<object class="sizeritem">
+										<object class="wxTextCtrl" name="ID_TEXTCTRL4" variable="TextCtrlHLpercent" member="yes">
+											<value>Text</value>
+											<size>200,-1</size>
+											<style>wxTE_READONLY</style>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+								<option>1</option>
+							</object>
+						</object>
+						<flag>wxALL|wxEXPAND</flag>
+					</object>
+				</object>
+				<flag>wxALL|wxEXPAND</flag>
+				<border>2</border>
+				<option>1</option>
+			</object>
+		</object>
+	</object>
+</wxsmith>

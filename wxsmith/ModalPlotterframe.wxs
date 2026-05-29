@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<wxsmith>
+	<object class="wxFrame" name="ModalPlotterFrame">
+		<icon code="wxBitmap(chart1_xpm)" />
+		<size>1200,800</size>
+		<style>wxCAPTION|wxSYSTEM_MENU|wxRESIZE_BORDER|wxCLOSE_BOX|wxMAXIMIZE_BOX|wxMINIMIZE_BOX|wxNO_FULL_REPAINT_ON_RESIZE|wxCLIP_CHILDREN</style>
+		<exstyle>wxFRAME_EX_METAL</exstyle>
+		<object class="wxMenuBar" variable="MenuBar1" member="no">
+			<object class="wxMenu" variable="MenuFile" member="no">
+				<label>&amp;File</label>
+				<object class="wxMenuItem" name="idMenuFileNew" variable="MenuItemFileNew" member="yes">
+					<label>&amp;New Layout</label>
+					<handler function="OnMenuItemFileNewSelected" entry="EVT_MENU" />
+				</object>
+				<object class="wxMenuItem" name="idMenuFileOpen" variable="MenuItemFileOpen" member="yes">
+					<label>&amp;Open Layout</label>
+					<handler function="OnMenuItemFileOpenSelected" entry="EVT_MENU" />
+				</object>
+				<object class="wxMenuItem" name="idMenuFileSave" variable="MenuItemFileSave" member="yes">
+					<label>&amp;Save</label>
+					<handler function="OnMenuItemFileSaveSelected" entry="EVT_MENU" />
+				</object>
+				<object class="wxMenuItem" name="idMenuFileSaveAs" variable="MenuItemFileSaveAs" member="yes">
+					<label>Save As...</label>
+					<handler function="OnMenuItemFileSaveAsSelected" entry="EVT_MENU" />
+				</object>
+				<object class="separator" />
+				<object class="wxMenuItem" name="idMenuFileCopyImage" variable="MenuItemFileCopyImage" member="yes">
+					<label>&amp;Copy Image</label>
+					<handler function="OnMenuItemFileCopyImageSelected" entry="EVT_MENU" />
+				</object>
+				<object class="separator" />
+				<object class="wxMenuItem" name="idMenuFilePreferences" variable="MenuItemFilePreferences" member="yes">
+					<label>&amp;Preferences</label>
+					<handler function="OnMenuItemFilePreferencesSelected" entry="EVT_MENU" />
+				</object>
+				<object class="separator" />
+				<object class="wxMenu" name="idMenuFileOpenRecent" variable="MenuItemFileOpenRecent" member="yes">
+					<label>&amp;Recent Layout</label>
+					<object class="wxMenuItem" name="idMenuFileOpen1" variable="MenuItemFileOpen1" member="yes">
+						<label>New Menu</label>
+						<enabled>0</enabled>
+					</object>
+				</object>
+				<object class="separator" />
+				<object class="wxMenuItem" name="idMenuFileQuit" variable="MenuItemFileQuit" member="no">
+					<label>&amp;Quit</label>
+					<accel>Alt-F4</accel>
+					<help>Quit the application</help>
+					<handler function="OnQuit" entry="EVT_MENU" />
+				</object>
+			</object>
+			<object class="wxMenu" variable="MenuHelp" member="no">
+				<label>&amp;Help</label>
+				<object class="wxMenuItem" name="idMenuHelpContent" variable="MenuItemHelpContent" member="yes">
+					<label>&amp;Help Content</label>
+					<accel>F1</accel>
+					<handler function="OnMenuItemHelpContentSelected" entry="EVT_MENU" />
+				</object>
+				<object class="wxMenuItem" name="idMenuHelpLicense" variable="MenuItemHelpLicense" member="yes">
+					<label>&amp;License</label>
+					<handler function="OnMenuItemHelpLicenseSelected" entry="EVT_MENU" />
+				</object>
+				<object class="wxMenuItem" name="idMenuHelpAbout" variable="MenuItemHelpAbout" member="no">
+					<label>&amp;About...</label>
+					<help>Show info about this application</help>
+					<handler function="OnAbout" entry="EVT_MENU" />
+				</object>
+			</object>
+		</object>
+		<object class="wxStatusBar" name="ID_STATUSBAR1" variable="StatusBar1" member="yes">
+			<fields>3</fields>
+			<widths>-1,200,200</widths>
+			<styles>wxSB_NORMAL,wxSB_FLAT,wxSB_NORMAL</styles>
+		</object>
+		<object class="wxTimer" name="ID_TIMER1" variable="m_timer" member="yes">
+			<handler function="OnTimer" entry="EVT_TIMER" />
+		</object>
+	</object>
+</wxsmith>

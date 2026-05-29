@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<wxsmith>
+	<object class="wxPanel" name="PanelInputsLists">
+		<pos_arg>1</pos_arg>
+		<size_arg>1</size_arg>
+		<style>wxCLIP_CHILDREN|wxFULL_REPAINT_ON_RESIZE</style>
+		<object class="wxBoxSizer" variable="BoxSizer1" member="no">
+			<orient>wxVERTICAL</orient>
+			<object class="sizeritem">
+				<object class="wxStaticBoxSizer" variable="StaticBoxSizer1" member="no">
+					<label>Modes</label>
+					<orient>wxVERTICAL</orient>
+					<object class="sizeritem">
+						<object class="wxNotebook" name="ID_NOTEBOOK1" variable="Notebook1" member="yes">
+							<size>300,260</size>
+							<handler function="OnNotebook1PageChanged" entry="EVT_NOTEBOOK_PAGE_CHANGED" />
+						</object>
+						<flag>wxALL|wxEXPAND</flag>
+					</object>
+				</object>
+				<flag>wxALL|wxEXPAND</flag>
+				<border>2</border>
+			</object>
+			<object class="sizeritem">
+				<object class="wxStaticBoxSizer" variable="StaticBoxSizer2" member="no">
+					<label>Sets</label>
+					<orient>wxVERTICAL</orient>
+					<object class="sizeritem">
+						<object class="wxListCtrl" name="ID_LISTCTRLSETS" subclass="wxListCtrlCheckBox" variable="ListCtrlSets" member="yes">
+							<size>300,200</size>
+							<style>wxLC_REPORT|wxLC_SINGLE_SEL|wxLC_SORT_ASCENDING|wxNO_FULL_REPAINT_ON_RESIZE|wxALWAYS_SHOW_SB|wxCLIP_CHILDREN|wxFULL_REPAINT_ON_RESIZE</style>
+							<handler function="OnListCtrlSetsItemSelect" entry="EVT_LIST_ITEM_SELECTED" />
+							<handler function="OnListCtrlSetsItemDeselect" entry="EVT_LIST_ITEM_DESELECTED" />
+							<handler function="OnListCtrlSetsItemRClick" entry="EVT_LIST_ITEM_RIGHT_CLICK" />
+						</object>
+						<flag>wxALL|wxEXPAND</flag>
+					</object>
+				</object>
+				<flag>wxALL|wxEXPAND</flag>
+				<border>2</border>
+			</object>
+		</object>
+	</object>
+</wxsmith>

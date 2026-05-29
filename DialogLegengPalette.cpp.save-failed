@@ -1,0 +1,352 @@
+#include "wx_pch.h"
+#include "DialogLegengPalette.h"
+
+#ifndef WX_PRECOMP
+	//(*InternalHeadersPCH(DialogLegengPalette)
+	#include <wx/intl.h>
+	#include <wx/string.h>
+	//*)
+#endif
+//(*InternalHeaders(DialogLegengPalette)
+//*)
+
+wxDEFINE_EVENT(ID_OPTIONPALETTES_CHANGE, wxCommandEvent);
+
+//(*IdInit(DialogLegengPalette)
+const long DialogLegengPalette::ID_BUTTON4 = wxNewId();
+const long DialogLegengPalette::ID_BUTTON5 = wxNewId();
+const long DialogLegengPalette::ID_BUTTON7 = wxNewId();
+const long DialogLegengPalette::ID_LISTCTRLPALETTES = wxNewId();
+const long DialogLegengPalette::ID_BUTTON8 = wxNewId();
+const long DialogLegengPalette::ID_STATICTEXT1 = wxNewId();
+const long DialogLegengPalette::ID_SPINCTRL1 = wxNewId();
+const long DialogLegengPalette::ID_LISTCTRL1 = wxNewId();
+const long DialogLegengPalette::ID_BUTTON1 = wxNewId();
+const long DialogLegengPalette::ID_BUTTON2 = wxNewId();
+const long DialogLegengPalette::ID_BUTTON6 = wxNewId();
+const long DialogLegengPalette::ID_BUTTON3 = wxNewId();
+//*)
+
+BEGIN_EVENT_TABLE(DialogLegengPalette,wxDialog)
+	//(*EventTable(DialogLegengPalette)
+	//*)
+	EVT_CLOSE(DialogLegengPalette::OnClose)
+	EVT_SHOW(DialogLegengPalette::OnShowDialogNotification)
+END_EVENT_TABLE()
+
+DialogLegengPalette::DialogLegengPalette(wxWindow* parent,wxWindowID id)
+{
+	//(*Initialize(DialogLegengPalette)
+	wxBoxSizer* BoxSizer10;
+	wxBoxSizer* BoxSizer1;
+	wxBoxSizer* BoxSizer2;
+	wxBoxSizer* BoxSizer3;
+	wxBoxSizer* BoxSizer4;
+	wxBoxSizer* BoxSizer5;
+	wxBoxSizer* BoxSizer6;
+	wxBoxSizer* BoxSizer7;
+	wxBoxSizer* BoxSizer8;
+	wxBoxSizer* BoxSizer9;
+	wxStaticBoxSizer* StaticBoxSizer1;
+	wxStaticBoxSizer* StaticBoxSizer2;
+
+	Create(parent, id, _("Legend Palettes Manager"), wxDefaultPosition, wxDefaultSize, wxSTAY_ON_TOP|wxDEFAULT_DIALOG_STYLE|wxRESIZE_BORDER|wxCLOSE_BOX, _T("id"));
+	SetMinSize(wxSize(200,120));
+	BoxSizer1 = new wxBoxSizer(wxHORIZONTAL);
+	StaticBoxSizer1 = new wxStaticBoxSizer(wxVERTICAL, this, _("Palettes"));
+	BoxSizer2 = new wxBoxSizer(wxVERTICAL);
+	BoxSizer7 = new wxBoxSizer(wxHORIZONTAL);
+	ButtonPaletteNew = new wxButton(this, ID_BUTTON4, _("New"), wxDefaultPosition, wxSize(48,-1), 0, wxDefaultValidator, _T("ID_BUTTON4"));
+	BoxSizer7->Add(ButtonPaletteNew, 0, wxTOP|wxBOTTOM, 5);
+	ButtonPaletteRename = new wxButton(this, ID_BUTTON5, _("Rename"), wxDefaultPosition, wxSize(64,-1), 0, wxDefaultValidator, _T("ID_BUTTON5"));
+	BoxSizer7->Add(ButtonPaletteRename, 0, wxTOP|wxBOTTOM|wxEXPAND, 5);
+	BoxSizer7->Add(16,-1,0, wxALL|wxEXPAND, 0);
+	ButtonPaletteDelete = new wxButton(this, ID_BUTTON7, _("Remove"), wxDefaultPosition, wxSize(64,-1), 0, wxDefaultValidator, _T("ID_BUTTON7"));
+	BoxSizer7->Add(ButtonPaletteDelete, 0, wxTOP|wxBOTTOM|wxEXPAND, 5);
+	BoxSizer2->Add(BoxSizer7, 0, wxALL|wxEXPAND, 0);
+	BoxSizer8 = new wxBoxSizer(wxHORIZONTAL);
+	ListCtrlPalettes = new wxListCtrlCheckBox(this, ID_LISTCTRLPALETTES, wxDefaultPosition, wxSize(120,340), wxLC_REPORT|wxLC_SINGLE_SEL|wxLC_SORT_ASCENDING|wxNO_FULL_REPAINT_ON_RESIZE|wxALWAYS_SHOW_SB|wxCLIP_CHILDREN|wxFULL_REPAINT_ON_RESIZE, wxDefaultValidator, _T("ID_LISTCTRLPALETTES"));
+	ListCtrlPalettes->SetMinSize(wxSize(80,120));
+	BoxSizer8->Add(ListCtrlPalettes, 1, wxALL|wxEXPAND, 0);
+	BoxSizer2->Add(BoxSizer8, 1, wxALL|wxEXPAND, 0);
+	BoxSizer10 = new wxBoxSizer(wxHORIZONTAL);
+	ButtonPaletteDefault = new wxButton(this, ID_BUTTON8, _("Reset to Default Palettes"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON8"));
+	BoxSizer10->Add(ButtonPaletteDefault, 0, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer2->Add(BoxSizer10, 0, wxALL|wxEXPAND, 0);
+	StaticBoxSizer1->Add(BoxSizer2, 1, wxALL|wxEXPAND, 0);
+	BoxSizer1->Add(StaticBoxSizer1, 0, wxALL|wxEXPAND|wxSHAPED, 5);
+	StaticBoxSizer2 = new wxStaticBoxSizer(wxVERTICAL, this, _("Colored Fringes"));
+	BoxSizer3 = new wxBoxSizer(wxHORIZONTAL);
+	BoxSizer4 = new wxBoxSizer(wxVERTICAL);
+	BoxSizer6 = new wxBoxSizer(wxHORIZONTAL);
+	StaticText1 = new wxStaticText(this, ID_STATICTEXT1, _("nb of fringes:"), wxDefaultPosition, wxDefaultSize, 0, _T("ID_STATICTEXT1"));
+	BoxSizer6->Add(StaticText1, 1, wxALL|wxALIGN_CENTER_VERTICAL, 5);
+	SpinCtrlFringeNb = new wxSpinCtrl(this, ID_SPINCTRL1, _T("0"), wxDefaultPosition, wxSize(88,-1), 0, 0, 100, 0, _T("ID_SPINCTRL1"));
+	SpinCtrlFringeNb->SetValue(_T("0"));
+	BoxSizer6->Add(SpinCtrlFringeNb, 0, wxALL|wxALIGN_CENTER_VERTICAL, 5);
+	BoxSizer4->Add(BoxSizer6, 0, wxALL|wxEXPAND, 0);
+	BoxSizer9 = new wxBoxSizer(wxHORIZONTAL);
+	ListCtrlFringebars = new wxListCtrlCheckBox(this, ID_LISTCTRL1, wxDefaultPosition, wxSize(120,340), wxLC_REPORT|wxLC_SINGLE_SEL|wxLC_SORT_ASCENDING|wxNO_FULL_REPAINT_ON_RESIZE|wxALWAYS_SHOW_SB|wxCLIP_CHILDREN|wxFULL_REPAINT_ON_RESIZE, wxDefaultValidator, _T("ID_LISTCTRL1"));
+	ListCtrlFringebars->SetMinSize(wxSize(80,120));
+	BoxSizer9->Add(ListCtrlFringebars, 1, wxALL|wxEXPAND, 0);
+	BoxSizer4->Add(BoxSizer9, 1, wxALL|wxEXPAND, 0);
+	BoxSizer3->Add(BoxSizer4, 1, wxALL|wxEXPAND, 0);
+	BoxSizer5 = new wxBoxSizer(wxVERTICAL);
+	ButtonFringeUp = new wxButton(this, ID_BUTTON1, _("Up"), wxDefaultPosition, wxSize(32,-1), 0, wxDefaultValidator, _T("ID_BUTTON1"));
+	BoxSizer5->Add(ButtonFringeUp, 0, wxALL, 5);
+	ButtonFringeDown = new wxButton(this, ID_BUTTON2, _("Dn"), wxDefaultPosition, wxSize(32,-1), 0, wxDefaultValidator, _T("ID_BUTTON2"));
+	BoxSizer5->Add(ButtonFringeDown, 0, wxALL, 5);
+	BoxSizer5->Add(-1,16,1, wxLEFT|wxRIGHT|wxEXPAND, 0);
+	Button1 = new wxButton(this, ID_BUTTON6, _("Interpol (pick 2)"), wxDefaultPosition, wxDefaultSize, 0, wxDefaultValidator, _T("ID_BUTTON6"));
+	BoxSizer5->Add(Button1, 1, wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL, 5);
+	ButtonFringeReverse = new wxButton(this, ID_BUTTON3, _("Reverse"), wxDefaultPosition, wxSize(64,-1), 0, wxDefaultValidator, _T("ID_BUTTON3"));
+	BoxSizer5->Add(ButtonFringeReverse, 0, wxLEFT, 5);
+	BoxSizer3->Add(BoxSizer5, 0, wxALL|wxEXPAND, 0);
+	StaticBoxSizer2->Add(BoxSizer3, 1, wxALL|wxEXPAND, 0);
+	BoxSizer1->Add(StaticBoxSizer2, 1, wxALL|wxEXPAND|wxSHAPED, 5);
+	SetSizer(BoxSizer1);
+	BoxSizer1->Fit(this);
+	BoxSizer1->SetSizeHints(this);
+
+	Connect(ID_BUTTON4,wxEVT_COMMAND_BUTTON_CLICKED,(wxObjectEventFunction)&DialogLegengPalette::OnButtonPaletteNewClick);
+	Connect(ID_BUTTON5,wxEVT_COMMAND_BUTTON_CLICKED,(wxObjectEventFunction)&DialogLegengPalette::OnButtonPaletteRenameClick);
+	Connect(ID_BUTTON7,wxEVT_COMMAND_BUTTON_CLICKED,(wxObjectEventFunction)&DialogLegengPalette::OnButtonPaletteDeleteClick);
+	Connect(ID_LISTCTRLPALETTES,wxEVT_COMMAND_LIST_ITEM_SELECTED,(wxObjectEventFunction)&DialogLegengPalette::OnListCtrlPalettesItemSelect);
+	Connect(ID_BUTTON8,wxEVT_COMMAND_BUTTON_CLICKED,(wxObjectEventFunction)&DialogLegengPalette::OnButtonPaletteDefaultClick);
+	Connect(ID_SPINCTRL1,wxEVT_COMMAND_SPINCTRL_UPDATED,(wxObjectEventFunction)&DialogLegengPalette::OnSpinCtrlFringeNbChange);
+	Connect(ID_BUTTON1,wxEVT_COMMAND_BUTTON_CLICKED,(wxObjectEventFunction)&DialogLegengPalette::OnButtonFringeUpClick);
+	Connect(ID_BUTTON2,wxEVT_COMMAND_BUTTON_CLICKED,(wxObjectEventFunction)&DialogLegengPalette::OnButtonFringeDownClick);
+	Connect(ID_BUTTON3,wxEVT_COMMAND_BUTTON_CLICKED,(wxObjectEventFunction)&DialogLegengPalette::OnButtonFringeReverseClick);
+	//*)
+
+	iSelPalette = -1;
+
+	//ListCtrlPalettes->Connect(EVT_CHECKLIST_ITEM_CHECKED, wxCommandEventHandler( DialogLegengPalette::OnListPalettesItemChecked ), NULL, this);
+	Bind(EVT_CHECKLIST_ITEM_CHECKED, &DialogLegengPalette::OnListPalettesItemChecked, this, ID_LISTCTRLPALETTES);
+
+	InitListPalettes();
+	InitListFringebars();
+
+	(void)&id;
+
+
+}
+
+DialogLegengPalette::~DialogLegengPalette()
+{
+	//(*Destroy(DialogLegengPalette)
+	//*)
+}
+void DialogLegengPalette::OnClose(wxCloseEvent& event)
+{
+     event.Skip();
+}
+void DialogLegengPalette::OnShowDialogNotification(wxShowEvent & event)
+{
+    event.Skip();
+    if (IsShownOnScreen()==true && IsThisEnabled()==true)
+        UpdateDialog();
+}
+void DialogLegengPalette::SendMessageChange(wxString str, const int i)
+{
+    wxCommandEvent eventChange(ID_OPTIONPALETTES_CHANGE);//, GetParent()->GetId()
+    eventChange.SetString(str);
+    eventChange.SetInt(i);
+    ProcessWindowEvent(eventChange);
+}
+void DialogLegengPalette::SetOption(COptionLegend *original)
+{
+    //copy only what is necessary, not everything
+    if (original){
+        option =  *original;
+
+
+    }
+    UpdateDialog();
+}
+void DialogLegengPalette::GetOption(COptionLegend *original)
+{
+    if (original){
+        *original = option;
+
+
+    }
+}
+void DialogLegengPalette::UpdateDialog()
+{
+    FillListPalettes();
+    UpdateSectionPalettesButtons();
+    UpdateSectionFringebar();
+}
+void DialogLegengPalette::UpdateSectionPalettesButtons()
+{
+    OFringePalette *palette = DialogLegengPalette::GetListPalettesSelected();
+    if (!palette) return;
+
+}
+void DialogLegengPalette::UpdateSectionFringebar()
+{
+
+}
+void DialogLegengPalette::InitListPalettes()
+{
+    ListCtrlPalettes->MakeImageList();
+    //wxRect wxListCtrl::GetViewRect 	( 		)
+    ListCtrlPalettes->AppendColumn (_("Palette Name"), wxLIST_FORMAT_LEFT, -1);
+    //ListCtrlPalettes->AppendColumn (_("Frequency"), wxLIST_FORMAT_LEFT, 80);
+}
+void DialogLegengPalette::InitListFringebars()
+{
+
+}
+void DialogLegengPalette::FillListPalettes()
+{
+    long int k=0;
+    BOOL isActive=FALSE;
+    OFringePalette *palette = NULL;
+    std::string strName="";
+    ListCtrlPalettes->DeleteAllItems();
+
+    unsigned long int nb = option.GetPaletteNb();
+    if (nb<=0) {
+		iSelPalette=-1;
+		return;
+	}
+	//insert dummies, will then setitem in alphabetical order after that
+	for (k=0; k<nb; k++){
+        ListCtrlPalettes->InsertItem(k,"joe");
+	}
+    k=0;
+    for (OFringePaletteTxtMap::const_iterator it( option.PaletteMapBegin() ), end( option.PaletteMapEnd() ); it != end; ++ it){
+    std::weak_ptr<OFringePalette> weakObject = it->second;
+    if (auto spt = weakObject.lock()){
+    palette = (OFringePalette*)spt.get();
+    if (palette){
+        isActive    = palette->GetisActive();
+        strName     = palette->GetName();
+
+        ListCtrlPalettes->SetItemData(k,(intptr_t)palette);
+        ListCtrlPalettes->SetItem(k,0,strName.c_str());
+
+        //ensure it's not in selected state
+        ListCtrlPalettes->SetItemState(k, 0, wxLIST_STATE_SELECTED);
+        ListCtrlPalettes->SetChecked(k, isActive );
+
+        if (iSelPalette>=0){
+            if (k == iSelPalette)
+                ListCtrlPalettes->SetItemState(k, wxLIST_STATE_SELECTED, wxLIST_STATE_SELECTED);
+        }
+        k++;
+    }//mode
+    }//if exchange
+    }//for
+}
+void DialogLegengPalette::OnListCtrlPalettesItemSelect(wxListEvent& event)
+{
+    iSelPalette = -1;
+    long int item = -1;
+    for ( ;; ){
+        item = ListCtrlPalettes->GetNextItem(item, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED);
+        if ( item == -1 )
+            break;
+        iSelPalette = item;
+    }
+    UpdateSectionPalettesButtons();
+    UpdateSectionFringebar();
+    event.Skip();
+}
+void DialogLegengPalette::OnListPalettesItemChecked(wxCommandEvent& event)
+{
+    BOOL isActive = FALSE;
+    iSelPalette = event.GetExtraLong();
+    if (iSelPalette>=0){
+        isActive = ListCtrlPalettes->IsChecked(iSelPalette);
+        OFringePalette* palette = (OFringePalette*)ListCtrlPalettes->GetItemData(iSelPalette);
+        if (palette){
+            palette->SetisActive(isActive);
+            //UpdateSectionPalettesButtons();
+            //UpdateSectionFringebar();
+        }
+    }
+    event.Skip();
+}
+OFringePalette *DialogLegengPalette::GetListPalettesSelected()
+{
+    if ((iSelPalette>=0)&&(iSelPalette<ListCtrlPalettes->GetItemCount())){
+        return (OFringePalette*)ListCtrlPalettes->GetItemData(iSelPalette);
+    }
+    iSelPalette = -1;
+    return NULL;
+}
+void DialogLegengPalette::OnButtonPaletteNewClick(wxCommandEvent& event)
+{
+    event.Skip();
+    std::string namedefault = "Default Palette";
+    std::string prompt = std::string("Palette Name:");
+
+    wxTextEntryDialog dianame(this, prompt.c_str(), _("New Palette"), namedefault.c_str(), wxOK|wxCANCEL);
+    if (dianame.ShowModal()==wxID_OK){
+        wxString strValue = dianame.GetValue();
+        OFringePalette palette(strValue.ToStdString());
+        option.AddPalette(palette,palette.GetName());
+        //iSelPalette = -1;
+        UpdateDialog();
+    }
+}
+void DialogLegengPalette::OnButtonPaletteRenameClick(wxCommandEvent& event)
+{
+    event.Skip();
+    OFringePalette *palette = DialogLegengPalette::GetListPalettesSelected();
+    if (!palette) return;
+    std::string namecurrent = palette->GetName();
+    std::string prompt = std::string("Rename ") + namecurrent + std::string(":");
+
+    wxTextEntryDialog dianame(this, prompt.c_str(), _("Rename Palette"), namecurrent.c_str(), wxOK|wxCANCEL);
+    if (dianame.ShowModal()==wxID_OK){
+            wxString strValue = dianame.GetValue();
+            palette->SetName(strValue.ToStdString());
+            UpdateDialog();
+    }
+}
+void DialogLegengPalette::OnButtonPaletteDeleteClick(wxCommandEvent& event)
+{
+    event.Skip();
+    OFringePalette *palette = DialogLegengPalette::GetListPalettesSelected();
+    if (!palette) return;
+    std::string namecurrent = palette->GetName();
+    std::string title = std::string("Remove ") + namecurrent + std::string("?");
+    std::string prompt = std::string("This action will remove ") + namecurrent + std::string(" from the Palette library.");
+
+    wxMessageDialog dia(this,prompt.c_str(), title.c_str(), wxYES_NO|wxCENTER|wxICON_EXCLAMATION|wxSTAY_ON_TOP);
+    if (dia.ShowModal() ==  wxID_YES){
+        option.RemovePalette_key(namecurrent);
+        iSelPalette = -1;
+        UpdateDialog();
+    }
+}
+void DialogLegengPalette::OnButtonPaletteDefaultClick(wxCommandEvent& event)
+{
+    event.Skip();
+    iSelPalette = -1;
+    option.ResetDefaultPalette();
+    UpdateDialog();
+}
+void DialogLegengPalette::OnSpinCtrlFringeNbChange(wxSpinEvent& event)
+{
+}
+
+void DialogLegengPalette::OnButtonFringeUpClick(wxCommandEvent& event)
+{
+}
+
+void DialogLegengPalette::OnButtonFringeDownClick(wxCommandEvent& event)
+{
+}
+
+void DialogLegengPalette::OnButtonFringeReverseClick(wxCommandEvent& event)
+{
+}
+
+
+
+

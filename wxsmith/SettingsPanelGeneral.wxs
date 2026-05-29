@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<wxsmith>
+	<object class="wxPanel" name="SettingsPanelGeneral">
+		<size>179,146</size>
+		<pos_arg>1</pos_arg>
+		<size_arg>1</size_arg>
+		<style>wxNO_FULL_REPAINT_ON_RESIZE|wxCLIP_CHILDREN</style>
+		<object class="wxBoxSizer" variable="BoxSizer1" member="no">
+			<object class="sizeritem">
+				<object class="wxStaticBoxSizer" variable="StaticBoxSizer1" member="no">
+					<label>Chart Title</label>
+					<orient>wxVERTICAL</orient>
+					<object class="sizeritem">
+						<object class="wxBoxSizer" variable="BoxSizer2" member="no">
+							<orient>wxVERTICAL</orient>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer3" member="no">
+									<orient>wxVERTICAL</orient>
+									<object class="sizeritem">
+										<object class="wxCheckBox" name="ID_CHECKBOX1" variable="CheckBoxTitleMain" member="yes">
+											<label>Include Main Title</label>
+											<handler function="OnCheckBoxTitleMainClick" entry="EVT_CHECKBOX" />
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+										<border>3</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer5" member="no">
+											<object class="spacer">
+												<flag>wxALL|wxEXPAND</flag>
+												<size>16,-1</size>
+											</object>
+											<object class="sizeritem">
+												<object class="wxStaticText" name="ID_STATICTEXT1" variable="StaticText1" member="yes">
+													<label>Font height:</label>
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxSpinCtrl" name="ID_SPINCTRL1" variable="SpinCtrlTitleMainFont" member="yes">
+													<value>0</value>
+													<size>88,-1</size>
+													<handler function="OnSpinCtrlTitleMainFontChange" entry="EVT_SPINCTRL" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer7" member="no">
+											<object class="sizeritem">
+												<object class="wxStaticText" name="ID_STATICTEXT3" variable="StaticText3" member="yes">
+													<label>Mass Participation Title:</label>
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxTextCtrl" name="ID_TEXTCTRL1" variable="TextCtrlTitleMass" member="yes">
+													<value>Text</value>
+													<size>180,-1</size>
+													<handler function="OnTextCtrlTitleMassText" entry="EVT_TEXT_ENTER" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>5</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer8" member="no">
+											<object class="sizeritem">
+												<object class="wxStaticText" name="ID_STATICTEXT4" variable="StaticText4" member="yes">
+													<label>Strain Energy Density Title:</label>
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxTextCtrl" name="ID_TEXTCTRL2" variable="TextCtrlTitleEnergyStrain" member="yes">
+													<value>Text</value>
+													<size>180,-1</size>
+													<handler function="OnTextCtrlTitleEnergyStrainText" entry="EVT_TEXT_ENTER" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>5</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer9" member="no">
+											<object class="sizeritem">
+												<object class="wxStaticText" name="ID_STATICTEXT5" variable="StaticText5" member="yes">
+													<label>Kinetic Energy Density Title:</label>
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxTextCtrl" name="ID_TEXTCTRL3" variable="TextCtrlTitleEnergyKinetic" member="yes">
+													<value>Text</value>
+													<size>180,-1</size>
+													<handler function="OnTextCtrlTitleEnergyKineticText" entry="EVT_TEXT_ENTER" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>5</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer10" member="no">
+											<object class="sizeritem">
+												<object class="wxStaticText" name="ID_STATICTEXT6" variable="StaticText6" member="yes">
+													<label>Dynamic Response Title:</label>
+													<enabled>0</enabled>
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxTextCtrl" name="ID_TEXTCTRL4" variable="TextCtrlTitleDynamic" member="yes">
+													<value>Text</value>
+													<size>180,-1</size>
+													<enabled>0</enabled>
+													<handler function="OnTextCtrlTitleDynamicText" entry="EVT_TEXT_ENTER" />
+												</object>
+												<flag>wxALL</flag>
+												<border>5</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer11" member="no">
+											<object class="spacer">
+												<flag>wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>5</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxButton" name="ID_BUTTON1" variable="ButtonDefaultTitles" member="yes">
+													<label>Reset Titles</label>
+													<handler function="OnButtonDefaultTitlesClick" entry="EVT_BUTTON" />
+												</object>
+												<flag>wxALL</flag>
+												<border>5</border>
+											</object>
+											<object class="spacer">
+												<flag>wxALL|wxALIGN_CENTER_HORIZONTAL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>5</border>
+												<option>1</option>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+								</object>
+								<flag>wxBOTTOM|wxEXPAND</flag>
+								<border>5</border>
+							</object>
+							<object class="sizeritem">
+								<object class="wxStaticLine" name="ID_STATICLINE1" variable="StaticLine1" member="yes">
+									<size>10,-1</size>
+									<enabled>0</enabled>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+								<border>3</border>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer4" member="no">
+									<orient>wxVERTICAL</orient>
+									<object class="sizeritem">
+										<object class="wxCheckBox" name="ID_CHECKBOX2" variable="CheckBoxTitleSub" member="yes">
+											<label>Include subtitle from file</label>
+											<handler function="OnCheckBoxTitleSubClick" entry="EVT_CHECKBOX" />
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+										<border>3</border>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer6" member="no">
+											<object class="spacer">
+												<flag>wxALL|wxEXPAND</flag>
+												<size>16,-1</size>
+											</object>
+											<object class="sizeritem">
+												<object class="wxStaticText" name="ID_STATICTEXT2" variable="StaticText2" member="yes">
+													<label>Font height:</label>
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxSpinCtrl" name="ID_SPINCTRL2" variable="SpinCtrlTitleSubFont" member="yes">
+													<value>0</value>
+													<size>88,-1</size>
+													<handler function="OnSpinCtrlTitleSubFontChange" entry="EVT_SPINCTRL" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+											</object>
+										</object>
+										<flag>wxALL</flag>
+									</object>
+								</object>
+								<flag>wxTOP|wxEXPAND</flag>
+								<border>5</border>
+							</object>
+						</object>
+						<flag>wxALL|wxEXPAND</flag>
+						<border>5</border>
+					</object>
+				</object>
+				<flag>wxALL</flag>
+				<border>2</border>
+			</object>
+			<object class="spacer">
+				<flag>wxALL|wxEXPAND</flag>
+				<option>1</option>
+			</object>
+		</object>
+	</object>
+</wxsmith>

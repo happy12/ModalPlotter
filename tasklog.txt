@@ -1,0 +1,384 @@
+================================================================
+2026-05-29 — Code audit of ModalPlotter (wxWidgets/OpenGL/C++)
+================================================================
+
+INSTRUCTIONS (from user):
+"can you double check this code and find anything that needs fixing,
+including the reference to wxwidgets library and other errors.
+Dont fix just yet but make a list"
+
+TODO:
+[x] Explore project structure
+[x] Audit build config + wxWidgets wiring (ModalPlotter.cbp, resource.rc, wx_pch.h, wxsmith/*.wxs)
+[x] Audit main app + dialogs + COption sources
+[x] Audit GL views + panels + settings panels
+[x] Compare 7 .save-failed files vs current counterparts
+[x] Consolidate findings into plan file
+[x] Get user approval (ExitPlanMode)
+[ ] (Deferred) Apply fixes — pending user authorization
+
+DONE:
+- Ran 3 parallel Explore subagents covering build config, dialogs, and GL/panels.
+- Reviewed existing CppCheckResults.xml for static-analysis baseline.
+- Wrote audit punch list to:
+    C:\Users\Mathieu\.claude\plans\can-you-double-check-magical-dove.md
+- Findings grouped by severity:
+    1. Critical (6 items): wrong event handler signature in PanelInputsLists,
+       empty GL display list stubs in PanelLegendGL, missing glEndList() in
+       4 GL files, hardcoded absolute Release path in .cbp, implicit wxbase
+       linkage.
+    2. Bugs/regressions (7 items): leaked ModalPlotterFrame, hard exit(0)
+       calls, ignored helpCtrl->Initialize() return, uninitialized char*
+       members in CMaster, unreleased glGenLists, glCallList(0) risk,
+       duplicate event.Skip().
+    3. .save-failed divergence (7 files): 6 stale vs current — would
+       regress if restored; wxViewDynamicGL.cpp.save-failed identical to
+       current (safe to delete).
+    4. Deprecated wxWidgets API (5 items): Connect() casts vs Bind(),
+       legacy _T() macros, mixed event tables + runtime Bind.
+    5. Naming/spelling (1 item): "DialogLegengPalette" should be
+       "DialogLegendPalette" — typo across files, class, .wxs, and .cbp.
+    6. Style/cleanup (5 items): redundant NULL guards, inconsistent ctor
+       ordering, unused DrawGL paintdc parameter, stale cppcheck warnings.
+
+User approved the plan. No code edits performed (task was list-only).
+
+================================================================
+2026-05-29 — Follow-up: implement critical fixes + easy wins
+================================================================
+
+INSTRUCTIONS (from user):
+"can you implement the critical fixes and a few more that are easy"
+
+TODO (all completed):
+[x] Fix wxListEvent handler signature in PanelInputsLists.cpp
+[x] Verify glEndList() in 4 GL files  -> FALSE POSITIVE, no fix needed
+[x] Fix hardcoded Release output path in ModalPlotter.cbp
+[x] Replace exit(0) -> wxExit() in ModalPlotterMain.cpp (3 sites)
+[x] Remove duplicate event.Skip() in OnMenuItemFileNewSelected
+[x] Default-init CMaster raw char* members to nullptr
+[x] Drop legacy _T() macros in ModalPlotterMain.cpp::getwxBuildInfoString
+
+DONE:
+- PanelInputsLists.cpp:164-165 — lambda param type wxCommandEvent& -> wxListEvent&
+  (wxEVT_COMMAND_LIST_ITEM_RIGHT_CLICK delivers wxListEvent; old code would
+  trigger an RTTI assert when right-clicking a list row).
+- ModalPlotter.cbp:80 — Release output "C:/Workspace_code/_release/..." -> "bin/Release/ModalPlotter".
+- ModalPlotterMain.cpp lines 232, 283, 629 — exit(0) replaced with wxExit() so
+  wxWidgets cleanup (destructors, settings flush) runs on license/shareware
+  expiry instead of being bypassed.
+- ModalPlotterMain.cpp line 769 — removed duplicate event.Skip() in
+  OnMenuItemFileNewSelected (was called twice in a row).
+- CMaster.h:62-64 — p_resultfilenamelastextension, p_setsfilenamelastextension,
+  p_modelfilenamelastextension now default-initialized to nullptr in-class.
+- ModalPlotterMain.cpp:40-48 — 4 calls to _T("...") replaced with plain string
+  literals. wxWidgets 3.x is always Unicode so the macro is obsolete.
+
+DELIBERATELY SKIPPED:
+- PanelLegendGL.cpp:177-183 (empty CreateDisplayList_Legend / DrawChartTextGL
+  stubs) — these need design intent (palette to draw, font setup, label format).
+  Should not be filled with placeholder logic.
+- ModalPlotter.cbp wxbase library — the linker config currently works (per
+  ModalPlotter_build_log.html). Adding libwxbase32u*.a explicitly could
+  perturb working linker order. Audit flagged this as "brittle" rather than
+  broken; leaving as-is to avoid breaking the working build.
+- Other deferred items in the original plan (.save-failed cleanup, OpenGL
+  display-list lifecycle, Connect()->Bind() modernization, Legend spelling
+  rename, exit/leak fix in ModalPlotterApp) — out of "critical + easy" scope.
+
+VERIFICATION NEEDED (cannot run from this environment):
+- Open ModalPlotter.cbp in Code::Blocks (MSYS2 GCC). Build Debug and Release.
+- Compare warnings to baseline ModalPlotter_build_log.html.
+- Smoke test: right-click a row in the Strain / Kinetic checklist
+  (PanelInputsLists). Context menu should appear without assert.
+- Smoke test: File->New menu — confirm no double Skip() side effects.
+- Confirm Release build now writes to <project>/bin/Release/ instead of the
+  old hardcoded absolute path.
+
+================================================================
+2026-05-29 — Follow-up: adapt project to MSYS2 UCRT64
+================================================================
+
+INSTRUCTIONS (from user):
+"can you adapt the code so it compiles with ucrt64, and also the library
+it requires"
+
+TODO (all completed):
+[x] Adapt ModalPlotter.cbp Debug target to UCRT64 wxWidgets layout
+[x] Adapt ModalPlotter.cbp Release target to UCRT64 wxWidgets layout
+[x] Update global Compiler section for UCRT64
+[x] Write BUILD-UCRT64.md with pacman install instructions
+
+DONE:
+- ModalPlotter.cbp Debug target:
+  * setup.h path $(#wx)/lib/gcc_lib/mswud  ->  $(#wx)/lib/wx/include/msw-unicode-static-3.2
+  * Linker libs replaced (canonical monolithic -> MSYS2 non-monolithic):
+       libwxmsw32ud_gl.a + libwxmsw32ud.a + libwxregexud.a + libwx{png,jpeg,tiff,zlib}d.a
+     ->
+       libwx_mswu_gl-3.2.a, libwx_mswu_html-3.2.a, libwx_mswu_adv-3.2.a,
+       libwx_mswu_core-3.2.a, libwx_baseu_xml-3.2.a, libwx_baseu-3.2.a,
+       libwxregexu-3.2.a, libwx{jpeg,png,tiff,expat,zlib}-3.2.a, liblzma.dll.a
+  * Link search dir $(#wx)/lib/gcc_lib  ->  $(#wx)/lib
+- ModalPlotter.cbp Release target: identical lib/path swap as Debug.
+  liblzma.dll.a swapped to liblzma.a for fully static Release.
+- ModalPlotter.cbp global Compiler section:
+  * Dropped -DMINGW32 and -D__GNUWIN32__ (irrelevant on x86_64 UCRT64).
+  * Include dir $(#wx)/include -> $(#wx)/include/wx-3.2 (MSYS2 layout).
+  * Same change to ResourceCompiler include dir.
+- Created BUILD-UCRT64.md documenting:
+  * MSYS2 install + UCRT64 shell.
+  * pacman packages: toolchain, wxwidgets3.2-msw + libs, boost, xerces-c,
+    crypto++, xz.
+  * Code::Blocks toolchain executables config (C:\msys64\ucrt64).
+  * Code::Blocks global var `wx` = C:\msys64\ucrt64.
+  * Note on Debug linking against release wx (MSYS2 has no debug build).
+  * How to regenerate link line via wx-config-static.
+
+VERIFIED locally with /c/msys64/ucrt64/bin/g++.exe:
+- DialogAbout.cpp           -> EXIT 0
+- PanelInputsLists.cpp      -> EXIT 0  (compiles with the wxListEvent& fix)
+- ModalPlotterMain.cpp      -> EXIT 0  (compiles with wxExit, no _T())
+- wxViewGL2D.cpp            -> EXIT 0  (heavy OpenGL unit)
+
+Full link not attempted: sibling lib-modal.a is not in this directory tree
+and must be built separately under the same UCRT64 toolchain.
+
+================================================================
+2026-05-29 — Follow-up: adapt lib-modal for UCRT64 + drop boost
+================================================================
+
+INSTRUCTIONS (from user):
+"can you adapt the library at C:\Workspace_code\lib-modal to also compile
+using ucrt64, and not depend on boost library. We will need to replace some
+function with equivalent"
+
+TODO (all completed):
+[x] Rewrite UtilFile.h: drop boost includes, add std::filesystem
+[x] Rewrite UtilFile.cpp: replace boost::filesystem with std::filesystem
+[x] Adapt lib-modal.cbp for UCRT64, drop MINGW32+boost
+[x] Compile-test lib-modal sources under UCRT64
+
+INVESTIGATION:
+- Grep across lib-modal/*.cpp /*.h showed ZERO boost references.
+- All boost usage was concentrated in C:\Workspace_code\general\UtilFile.h/cpp
+  (which lib-modal pulls in as a shared unit).
+- 8 boost headers were used: filesystem, filesystem/fstream, foreach,
+  interprocess/permissions, timer/timer, date_time, date_time/posix_time,
+  date_time/posix_time_io.
+- Of those, only boost::filesystem and boost::system::error_code were
+  actually called; the others were unused includes.
+- UCRT64 toolchain check: g++ (Rev5, MSYS2) 16.1.0, __cplusplus=202002L.
+
+DONE — UtilFile.h:
+- Removed all 8 boost includes.
+- Added <filesystem>, <fstream>, <system_error>, <chrono>, <ctime>.
+- Public API preserved (callers in TimeModifier and AbaqusJobTracker pass
+  std::time_t in/out of get_filetime/set_filetime).
+
+DONE — UtilFile.cpp (full rewrite of boost::filesystem call sites):
+- Added anonymous-namespace helpers ftime_to_time_t() and time_t_to_ftime()
+  using the portable "offset through now()" trick (works on any C++17 stdlib;
+  does not depend on C++20-only std::chrono::clock_cast).
+- Mapped:
+    boost::filesystem::*                   -> std::filesystem::*
+    boost::system::error_code              -> std::error_code
+    boost::filesystem::ofstream            -> std::ofstream
+    boost::filesystem::path                -> std::filesystem::path
+    BOOST_FOREACH(path const&p, ...)       -> for (auto const& entry : ...)
+                                              with entry.path()
+    boost::filesystem::add_perms|all_all   -> perms::all + perm_options::add
+    copy_options::overwrite_existing       -> same enumerator in std
+    last_write_time return value (time_t)  -> file_time_type, converted via
+                                              ftime_to_time_t() helper
+- Kept UtilSys::boost_command and UtilSys::tokenize as no-op stubs (their
+  boost::process bodies were already commented out in the original).
+- Removed `#include <boost/...>` everywhere; namespace alias `fs =
+  std::filesystem` used inside the cpp.
+
+DONE — lib-modal.cbp:
+- Added explicit global Compiler options:
+    -std=c++17
+    -fext-numeric-literals  (GCC 16 needs this for libstdc++'s __float128
+                             Q-suffix literals in <limits>)
+    -DXERCES_STATIC_LIBRARY
+    include dirs: ../lib-modal, ../general
+- Did NOT add -DMINGW32 (was MinGW64-specific, doesn't apply to UCRT64).
+- Did NOT add any boost include path (no longer needed).
+
+DONE — ModalPlotter.cbp (cascaded fix):
+- Same GCC 16 issue affects ModalPlotter; added -std=c++17 and
+  -fext-numeric-literals to its global Compiler section.
+
+DONE — BUILD-UCRT64.md:
+- Dropped boost from the pacman package list.
+- Added note explaining the boost->std::filesystem migration.
+- Added GCC 16 note about -fext-numeric-literals.
+
+VERIFIED locally with /c/msys64/ucrt64/bin/g++.exe + new flags:
+- ../general/UtilFile.cpp    -> EXIT 0  (the rewritten file)
+- ../general/OBase.cpp       -> EXIT 0
+- lib-modal/ONastranSet.cpp  -> EXIT 0
+- lib-modal/importNASTRAN.cpp-> EXIT 0
+- lib-modal/OModalResult.cpp -> EXIT 0  (largest source unit, ~3300 lines)
+- ModalPlotter/ModalPlotterMain.cpp -> EXIT 0 (re-verified with new flags)
+
+Pre-existing warnings remain (overloaded-virtual on operator= chains,
+unused vars in OModalResult; unrelated to boost migration). Not addressed.
+
+Full library archive build (-> lib-modal.a) and final ModalPlotter link not
+performed from this environment (no Code::Blocks here), but every translation
+unit's compile is verified.
+
+================================================================
+2026-05-29 — Follow-up: switch to custom wxWidgets at C:\wxWidgets3-3-2
+================================================================
+
+INSTRUCTIONS (from user):
+"as for wxwidgets, we need to use the one at C:\wxWidgets3-3-2 and not from
+a msys2 library"
+
+INVESTIGATION:
+- C:\wxWidgets3-3-2 is actually wxWidgets 3.3.2 (folder name uses dash).
+- Layout: canonical monolithic gcc build (MONOLITHIC=1 SHARED=0 UNICODE=1).
+  Library names use 33u prefix (vs the MSYS2 package's 3.2 split layout).
+- Both debug and release archives present in lib/gcc_lib/.
+
+TODO (all completed):
+[x] Repoint ModalPlotter.cbp to wx 3.3.2 monolithic layout
+[x] Fix wxWidgets 3.3 LITERALS-MSGID violation in SettingsPanelLegendPaletteGL
+[x] Verify ALL .cpp units compile against custom wx
+[x] Rewrite BUILD-UCRT64.md for the new wx source
+
+DONE — ModalPlotter.cbp:
+- Reverted MSYS2 split-library link line back to canonical monolithic:
+    libwx_mswu_gl-3.2.a + 11 split libs + liblzma  ->
+    libwxmsw33ud_gl.a, libwxmsw33ud.a, libwxregexud.a,
+    libwx{png,jpeg,tiff,zlib,expat}d.a (Debug)
+    and 33u (no 'd') for Release.
+- Setup.h include path back to canonical:
+    $(#wx)/lib/wx/include/msw-unicode-static-3.2  ->
+    $(#wx)/lib/gcc_lib/mswud  (Debug)  /  mswu (Release).
+- Header include path back to:
+    $(#wx)/include/wx-3.2  ->  $(#wx)/include
+- Dropped libboost_filesystem-mt.a (already done, but the MSYS2 step had
+  re-added it — gone for good now).
+- Dropped liblzma (not needed for canonical build).
+- ResourceCompiler include paths updated to match.
+
+DONE — SettingsPanelLegendPaletteGL.cpp line 631:
+- wxWidgets 3.3 added a static_assert that _() must wrap a string LITERAL,
+  not a runtime expression. Old code:
+      _("Change Value ["+ boxHitValue.strValue + "]")
+  Fixed:
+      wxString::Format(_("Change Value [%s]"), boxHitValue.strValue)
+  This is the official wxWidgets-recommended pattern
+  (https://wxwidgets.org/help/msgid-literals).
+
+DONE — BUILD-UCRT64.md fully rewritten:
+- Pacman list trimmed to: toolchain, xerces-c, crypto++ (dropped wxwidgets
+  and xz/lzma).
+- New section explaining the wx 3.3.2 layout and where to put it.
+- Commands to build wxWidgets 3.3.2 yourself from sources if it isn't
+  already built:
+      mingw32-make -f makefile.gcc MONOLITHIC=1 SHARED=0 UNICODE=1 BUILD=debug
+      mingw32-make -f makefile.gcc MONOLITHIC=1 SHARED=0 UNICODE=1 BUILD=release
+- Code::Blocks global variable: wx -> C:\wxWidgets3-3-2.
+- Note about wx 3.3 _() restriction explicitly called out.
+
+VERIFIED — full per-unit compile sweep:
+- Compiled EVERY .cpp in ModalPlotter\ against the new flags + wx 3.3.2.
+- Result: 32 of 32 units compile cleanly (Total OK=32 FAIL=0).
+
+Pre-existing unrelated warnings remain (overloaded-virtual, unused vars).
+Final link still requires Code::Blocks since lib-modal.a/lib-modalD.a are
+not built from this environment.
+
+================================================================
+2026-05-29 — Follow-up: Makefiles for both projects (VS Code)
+================================================================
+
+INSTRUCTIONS (from user):
+"can you make a make file for both so I can compile them with vs code"
+
+DONE:
+- C:\Workspace_code\lib-modal\Makefile — static-library build:
+  * BUILD=debug (default) / BUILD=release; `make`, `make debug`, `make release`,
+    `make clean` targets.
+  * Auto-deps (.d files) via `-MMD -MP`.
+  * Outputs to ../libs/lib-modal{,D}.a matching the .cbp output.
+  * Override variables: TOOLCHAIN, BUILD.
+- C:\Workspace_code\ModalPlotter\Makefile — executable build:
+  * 32 local + 19 ../general .cpp sources + resource.rc via windres.
+  * Builds bin/{Debug,Release}/ModalPlotter.exe.
+  * Refuses to start if ../libs/lib-modal{,D}.a is absent (with hint).
+  * Override variables: TOOLCHAIN, WXROOT, BUILD.
+
+BUILD-LEVEL FIXES discovered while making the Makefiles compile:
+- ../general/UtilString.cpp: needed `#include <sstream>` (GCC 16 stopped
+  pulling sstream in transitively through <string>).
+- ../general/UtilFile.cpp: same — added `#include <sstream>`.
+- ../general/OTimebin.cpp: needed `#include <ctime>` (struct tm was no
+  longer visible through xerces headers).
+
+WX 3.3 LINKER FIXES:
+- Added `-fno-keep-inline-dllexport` to ModalPlotter Makefile compile flags
+  AND to ModalPlotter.cbp global Compiler. Without this, GCC 16 emits
+  wxMDIParentFrameBase / wxNavigationEnabled / wxScrolled vtables in each
+  TU with mismatched sizes — ld then fails with 1130+ "duplicate section
+  has different size" warnings and exits silently with status 5.
+- Added libwxwebp[d].a to wx link line (wx 3.3 added WebP support, pulls
+  in WebPDecodeRGBA etc.; not present in the wx 3.2 era .cbp).
+- Added libmsimg32 (AlphaBlend, GradientFill) and libgdiplus (Gdiplus::
+  Region etc.) — wx 3.3's monolithic msw lib references them.
+- All four libs added to ModalPlotter.cbp Debug+Release linker too, so
+  Code::Blocks builds match.
+
+VERIFIED end-to-end:
+- (cd lib-modal && make BUILD=debug)    -> ../libs/lib-modalD.a (23 MB)
+- (cd lib-modal && make BUILD=release)  -> ../libs/lib-modal.a
+- (cd ModalPlotter && make BUILD=debug) -> bin/Debug/ModalPlotter.exe (214 MB)
+- (cd ModalPlotter && make BUILD=release)-> bin/Release/ModalPlotter.exe (15.8 MB)
+
+VS Code workflow:
+- Open either folder (or a workspace with both).
+- Terminal -> New Terminal -> bash (or use VS Code's built-in).
+- `make` or `make BUILD=release`. The Microsoft Makefile Tools extension
+  picks up the Makefile automatically; no tasks.json needed unless you
+  want a one-key build.
+
+================================================================
+2026-05-29 — Follow-up: runtime crash at startup
+================================================================
+
+Symptom (in user's Code::Blocks build of wx 3.3.2 .exe):
+  "Unhandled standard exception of type 'St11logic_error' with message
+   'basic_string: construction from null is not valid'"
+  shown immediately on launch.
+
+Root cause: std::string constructed from a NULL const char*. Two sites
+were responsible, both in the InitMainWindow startup path:
+
+1. ModalPlotterMain.cpp:382-383 — wxString::c_str() on Windows-derived
+   paths can return NULL in wx 3.3 when the narrow conversion fails
+   (wxCStrData::operator const char* -> AsChar() -> NULL on conversion
+   failure). The rest of the file already used .ToStdString() (lines
+   395, 400). Aligned the two outliers.
+
+   FIX:
+     std::string strExePath(strDir.c_str());     // OLD
+     std::string strDataPath(strData.c_str());
+
+     std::string strExePath  = strDir.ToStdString();   // NEW
+     std::string strDataPath = strData.ToStdString();
+
+2. ../general/CMasterBase.cpp:393-415 — three Build*FullFilename methods
+   unconditionally did `std::string(p_dataFolder)` / `std::string(p_exeFolder)`
+   / `std::string(p_*filename)`. Every GetString* method in the same file
+   already guarded with `if (p_x) ... else std::string()` — these three
+   Build*s were the outliers. Aligned them with the same guard.
+
+   FIX (applied to all 6 unguarded constructions):
+     std::string folder = std::string(p_X);  // OLD
+     std::string folder = p_X ? std::string(p_X) : std::string();  // NEW
+
+VERIFIED: user reports ModalPlotter now launches successfully.

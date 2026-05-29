@@ -1,0 +1,91 @@
+/***************************************************************
+ * Name:      ModalPlotterApp.cpp
+ * Purpose:   Code for Application Class
+ * Author:    Mathieu Fregeau (mathieu.fregeau@gmail.com)
+ * Created:   2014-06-24
+ * Copyright: Mathieu Fregeau ()
+ * License:
+ **************************************************************/
+
+#include "wx_pch.h"
+#include "ModalPlotterApp.h"
+
+
+wxDEFINE_EVENT(ID_UPDATE_GRAPH, wxCommandEvent);
+wxDEFINE_EVENT(ID_UPDATE_MOUSEHIT, wxCommandEvent);
+wxDEFINE_EVENT(MSG_SET_RENAME, wxCommandEvent);
+wxDEFINE_EVENT(MSG_SET_DEFAULTNAME, wxCommandEvent);
+wxDEFINE_EVENT(MSG_SET_PARSE, wxCommandEvent);
+wxDEFINE_EVENT(ID_OPTIONPALETTES_CHANGE, wxCommandEvent);
+wxDEFINE_EVENT(ID_OPTIONPALETTEGL_NBCHANGE, wxCommandEvent);
+wxDEFINE_EVENT(ID_OPTIONSTROKEPALETTES_CHANGE, wxCommandEvent);
+
+wxDEFINE_EVENT(CONTEXTLIST_ACTIVATE_ALL, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTLIST_DEACTIVATE_ABOVE, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTLIST_DEACTIVATE_BELOW, wxCommandEvent);
+
+wxDEFINE_EVENT(MSG_LEGENDPALETTE_RENAME, wxCommandEvent);
+wxDEFINE_EVENT(MSG_LEGENDPALETTE_COPY, wxCommandEvent);
+wxDEFINE_EVENT(MSG_LEGENDPALETTE_REBUILD, wxCommandEvent);
+wxDEFINE_EVENT(MSG_LEGENDPALETTE_REMOVE, wxCommandEvent);
+
+wxDEFINE_EVENT(CONTEXTVIEW_LEGEND_POSITION_LEFT, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_LEGEND_POSITION_RIGHT, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_LEGEND_POSITION_TOP, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_LEGEND_POSITION_BOTTOM, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_LEGEND_POSITION_TOPLEFT, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_LEGEND_POSITION_BOTTOMLEFT, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_LEGEND_POSITION_BOTTOMRIGHT, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_LEGEND_POSITION_TOPRIGHT, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_LEGEND_SWITCH, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_LEGEND_PALETTEITEM, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_TITLE_SWITCH, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_SUBTITLE_SWITCH, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_COPYIMAGE, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTVIEW_EXPORTEXCEL, wxCommandEvent);
+
+wxDEFINE_EVENT(CONTEXTFRINGE_COLOR, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTFRINGE_MOVEABOVE, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTFRINGE_MOVEBELOW, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTFRINGE_INSERTABOVE, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTFRINGE_INSERTBELOW, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTFRINGE_REMOVE, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTFRINGE_VALUEFORCED, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTFRINGE_VALUEAUTO, wxCommandEvent);
+
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_DISP, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_DISPX, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_DISPY, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_DISPZ, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_VELO, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_VELOX, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_VELOY, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_VELOZ, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_ACCEL, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_ACCELX, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_ACCELY, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_ACCELZ, wxCommandEvent);
+wxDEFINE_EVENT(CONTEXTDYNAMIC_VIEW_SCALELOG, wxCommandEvent);
+
+//(*AppHeaders
+#include "ModalPlotterMain.h"
+#include <wx/image.h>
+//*)
+
+IMPLEMENT_APP(ModalPlotterApp);
+
+bool ModalPlotterApp::OnInit()
+{
+    //(*AppInitialize
+    bool wxsOK = true;
+    wxInitAllImageHandlers();
+    if ( wxsOK )
+    {
+    	ModalPlotterFrame* Frame = new ModalPlotterFrame(0);
+    	Frame->Show();
+    	SetTopWindow(Frame);
+    }
+    //*)
+    return wxsOK;
+
+}

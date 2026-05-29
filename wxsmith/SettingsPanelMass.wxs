@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<wxsmith>
+	<object class="wxPanel" name="SettingsPanelMass">
+		<pos_arg>1</pos_arg>
+		<size_arg>1</size_arg>
+		<object class="wxBoxSizer" variable="BoxSizer1" member="no">
+			<object class="sizeritem">
+				<object class="wxBoxSizer" variable="BoxSizer18" member="no">
+					<orient>wxVERTICAL</orient>
+					<object class="sizeritem">
+						<object class="wxStaticBoxSizer" variable="StaticBoxSizer1" member="no">
+							<label>Main Colors</label>
+							<orient>wxVERTICAL</orient>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer2" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT1" variable="StaticText1" member="yes">
+											<label>Main Background color:</label>
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>3</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL1" variable="ColourPickerCtrlFrameBackground" member="yes">
+											<colour>#000000</colour>
+											<handler function="OnColourPickerCtrlFrameBackgroundColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer3" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT2" variable="StaticText2" member="yes">
+											<label>Chart Background:</label>
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>3</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL2" variable="ColourPickerCtrlChartBackground" member="yes">
+											<colour>#000000</colour>
+											<handler function="OnColourPickerCtrlChartBackgroundColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer4" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT3" variable="StaticText3" member="yes">
+											<label>Text:</label>
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>3</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL3" variable="ColourPickerCtrlText" member="yes">
+											<colour>#000000</colour>
+											<handler function="OnColourPickerCtrlTextColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer16" member="no">
+									<object class="sizeritem">
+										<object class="wxCheckBox" name="ID_CHECKBOX6" variable="CheckBoxChartFrame" member="yes">
+											<label>Chart Frame:</label>
+											<handler function="OnCheckBoxChartFrameClick" entry="EVT_CHECKBOX" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>3</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL9" variable="ColourPickerCtrlChartFrame" member="yes">
+											<colour>#000000</colour>
+											<handler function="OnColourPickerCtrlChartFrameColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer17" member="no">
+									<object class="sizeritem">
+										<object class="wxStaticText" name="ID_STATICTEXT10" variable="StaticText10" member="yes">
+											<label>Frame Thickness:</label>
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>3</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxSpinCtrl" name="ID_SPINCTRL1" variable="SpinCtrlFrameThickness" member="yes">
+											<value>0</value>
+											<size>88,-1</size>
+											<handler function="OnSpinCtrlFrameThicknessChange" entry="EVT_SPINCTRL" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>3</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer6" member="no">
+									<object class="sizeritem">
+										<object class="wxCheckBox" name="ID_CHECKBOX4" variable="CheckBoxGridH" member="yes">
+											<label>Horizontal Grids</label>
+											<handler function="OnCheckBoxGridHClick" entry="EVT_CHECKBOX" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>3</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxChoice" name="ID_CHOICE4" variable="ChoiceLineStyleGridH" member="yes">
+											<size>80,-1</size>
+											<handler function="OnChoiceLineStyleGridHSelect" entry="EVT_CHOICE" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+									</object>
+									<object class="sizeritem">
+										<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL4" variable="ColourPickerCtrlGridH" member="yes">
+											<colour>#000000</colour>
+											<handler function="OnColourPickerCtrlGridHColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer15" member="no">
+									<object class="sizeritem">
+										<object class="wxCheckBox" name="ID_CHECKBOX5" variable="CheckBoxGridV" member="yes">
+											<label>Vertical Grids</label>
+											<handler function="OnCheckBoxGridVClick" entry="EVT_CHECKBOX" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>3</border>
+										<option>1</option>
+									</object>
+									<object class="sizeritem">
+										<object class="wxChoice" name="ID_CHOICE5" variable="ChoiceLineStyleGridV" member="yes">
+											<size>80,-1</size>
+											<handler function="OnChoiceLineStyleGridVSelect" entry="EVT_CHOICE" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+									</object>
+									<object class="sizeritem">
+										<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL5" variable="ColourPickerCtrlGridV" member="yes">
+											<colour>#000000</colour>
+											<handler function="OnColourPickerCtrlGridVColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+										</object>
+										<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+										<border>2</border>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+						</object>
+						<flag>wxALL|wxEXPAND</flag>
+						<border>2</border>
+					</object>
+					<object class="sizeritem">
+						<object class="wxStaticBoxSizer" variable="StaticBoxSizer2" member="no">
+							<label>Data Colors</label>
+							<orient>wxVERTICAL</orient>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer5" member="no">
+									<orient>wxVERTICAL</orient>
+									<object class="sizeritem">
+										<object class="wxCheckBox" name="ID_CHECKBOX1" variable="CheckBoxDataX" member="yes">
+											<label>Plot X Mass data</label>
+											<handler function="OnCheckBoxDataXClick" entry="EVT_CHECKBOX" />
+										</object>
+										<flag>wxALL</flag>
+										<border>3</border>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer9" member="no">
+											<object class="spacer">
+												<flag>wxALL|wxEXPAND</flag>
+												<size>16,-1</size>
+											</object>
+											<object class="sizeritem">
+												<object class="wxCheckBox" name="ID_CHECKBOX7" variable="CheckBoxDataMarkerX" member="yes">
+													<label>X Marker:</label>
+													<handler function="OnCheckBoxDataMarkerXClick" entry="EVT_CHECKBOX" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxChoice" name="ID_CHOICE3" variable="ChoiceShapeDataX" member="yes">
+													<size>88,-1</size>
+													<tooltip>Marker Style</tooltip>
+													<handler function="OnChoiceShapeDataXSelect" entry="EVT_CHOICE" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+											<object class="sizeritem">
+												<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL10" subclass="wxColourPickerCtrlMini" variable="ColourPickerCtrlDataMarkerX" member="yes">
+													<colour>#000000</colour>
+													<tooltip>Marker Outline</tooltip>
+													<handler function="OnColourPickerCtrlDataMarkerXColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>1</border>
+											</object>
+											<object class="sizeritem">
+												<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL13" subclass="wxColourPickerCtrlMini" variable="ColourPickerCtrlDataMarkerFillerX" member="yes">
+													<colour>#000000</colour>
+													<tooltip>Marker Filler</tooltip>
+													<handler function="OnColourPickerCtrlDataMarkerFillerXColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>1</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer12" member="no">
+											<object class="spacer">
+												<flag>wxALL|wxEXPAND</flag>
+												<size>16,-1</size>
+											</object>
+											<object class="sizeritem">
+												<object class="wxCheckBox" name="ID_CHECKBOX8" variable="CheckBoxDataLineX" member="yes">
+													<label>X Line:</label>
+													<handler function="OnCheckBoxDataLineXClick" entry="EVT_CHECKBOX" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxSpinCtrl" name="ID_SPINCTRL2" variable="SpinCtrlDataLineThicknessX" member="yes">
+													<value>0</value>
+													<size>88,-1</size>
+													<tooltip>Line Thickness</tooltip>
+													<handler function="OnSpinCtrlDataLineThicknessXChange" entry="EVT_SPINCTRL" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+											<object class="sizeritem">
+												<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL6" subclass="wxColourPickerCtrlMini" variable="ColourPickerCtrlDataX" member="yes">
+													<colour>#000000</colour>
+													<tooltip>Line</tooltip>
+													<handler function="OnColourPickerCtrlDataXColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer7" member="no">
+									<orient>wxVERTICAL</orient>
+									<object class="sizeritem">
+										<object class="wxCheckBox" name="ID_CHECKBOX2" variable="CheckBoxDataY" member="yes">
+											<label>Plot Y Mass data</label>
+											<handler function="OnCheckBoxDataYClick" entry="EVT_CHECKBOX" />
+										</object>
+										<flag>wxALL</flag>
+										<border>3</border>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer10" member="no">
+											<object class="spacer">
+												<flag>wxALL|wxEXPAND</flag>
+												<size>16,-1</size>
+											</object>
+											<object class="sizeritem">
+												<object class="wxCheckBox" name="ID_CHECKBOX9" variable="CheckBoxDataMarkerY" member="yes">
+													<label>Y Marker:</label>
+													<handler function="OnCheckBoxDataMarkerYClick" entry="EVT_CHECKBOX" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxChoice" name="ID_CHOICE1" variable="ChoiceShapeDataY" member="yes">
+													<size>88,-1</size>
+													<tooltip>Marker Style</tooltip>
+													<handler function="OnChoiceShapeDataYSelect" entry="EVT_CHOICE" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+											<object class="sizeritem">
+												<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL11" subclass="wxColourPickerCtrlMini" variable="ColourPickerCtrlDataMarkerY" member="yes">
+													<colour>#000000</colour>
+													<tooltip>Marker Outline</tooltip>
+													<handler function="OnColourPickerCtrlDataMarkerYColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>1</border>
+											</object>
+											<object class="sizeritem">
+												<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL14" subclass="wxColourPickerCtrlMini" variable="ColourPickerCtrlDataMarkerFillerY" member="yes">
+													<colour>#000000</colour>
+													<tooltip>Marker Filler</tooltip>
+													<handler function="OnColourPickerCtrlDataMarkerFillerYColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>1</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer13" member="no">
+											<object class="spacer">
+												<flag>wxALL|wxEXPAND</flag>
+												<size>16,-1</size>
+											</object>
+											<object class="sizeritem">
+												<object class="wxCheckBox" name="ID_CHECKBOX10" variable="CheckBoxDataLineY" member="yes">
+													<label>Y Line:</label>
+													<handler function="OnCheckBoxDataLineYClick" entry="EVT_CHECKBOX" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxSpinCtrl" name="ID_SPINCTRL4" variable="SpinCtrlDataLineThicknessY" member="yes">
+													<value>0</value>
+													<size>88,-1</size>
+													<tooltip>Line Thickness</tooltip>
+													<handler function="OnSpinCtrlDataLineThicknessYChange" entry="EVT_SPINCTRL" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+											<object class="sizeritem">
+												<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL7" subclass="wxColourPickerCtrlMini" variable="ColourPickerCtrlDataY" member="yes">
+													<colour>#000000</colour>
+													<tooltip>Line</tooltip>
+													<handler function="OnColourPickerCtrlDataYColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+							<object class="sizeritem">
+								<object class="wxBoxSizer" variable="BoxSizer8" member="no">
+									<orient>wxVERTICAL</orient>
+									<object class="sizeritem">
+										<object class="wxCheckBox" name="ID_CHECKBOX3" variable="CheckBoxDataZ" member="yes">
+											<label>Plot Z Mass data</label>
+											<handler function="OnCheckBoxDataZClick" entry="EVT_CHECKBOX" />
+										</object>
+										<flag>wxALL</flag>
+										<border>3</border>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer11" member="no">
+											<object class="spacer">
+												<flag>wxALL|wxEXPAND</flag>
+												<size>16,-1</size>
+											</object>
+											<object class="sizeritem">
+												<object class="wxCheckBox" name="ID_CHECKBOX11" variable="CheckBoxDataMarkerZ" member="yes">
+													<label>Z Marker:</label>
+													<handler function="OnCheckBoxDataMarkerZClick" entry="EVT_CHECKBOX" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxChoice" name="ID_CHOICE2" variable="ChoiceShapeDataZ" member="yes">
+													<size>88,-1</size>
+													<tooltip>Marker Style</tooltip>
+													<handler function="OnChoiceShapeDataZSelect" entry="EVT_CHOICE" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+											<object class="sizeritem">
+												<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL12" subclass="wxColourPickerCtrlMini" variable="ColourPickerCtrlDataMarkerZ" member="yes">
+													<colour>#000000</colour>
+													<tooltip>Marker Outline</tooltip>
+													<handler function="OnColourPickerCtrlDataMarkerZColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>1</border>
+											</object>
+											<object class="sizeritem">
+												<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL15" subclass="wxColourPickerCtrlMini" variable="ColourPickerCtrlDataMarkerFillerZ" member="yes">
+													<colour>#000000</colour>
+													<tooltip>Marker Filler</tooltip>
+													<handler function="OnColourPickerCtrlDataMarkerFillerZColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>1</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+									<object class="sizeritem">
+										<object class="wxBoxSizer" variable="BoxSizer14" member="no">
+											<object class="spacer">
+												<flag>wxALL|wxEXPAND</flag>
+												<size>16,-1</size>
+											</object>
+											<object class="sizeritem">
+												<object class="wxCheckBox" name="ID_CHECKBOX12" variable="CheckBoxDataLineZ" member="yes">
+													<label>Z Line:</label>
+													<handler function="OnCheckBoxDataLineZClick" entry="EVT_CHECKBOX" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>3</border>
+												<option>1</option>
+											</object>
+											<object class="sizeritem">
+												<object class="wxSpinCtrl" name="ID_SPINCTRL3" variable="SpinCtrlDataLineThicknessZ" member="yes">
+													<value>0</value>
+													<size>88,-1</size>
+													<tooltip>Line Thickness</tooltip>
+													<handler function="OnSpinCtrlDataLineThicknessZChange" entry="EVT_SPINCTRL" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+											<object class="sizeritem">
+												<object class="wxColourPickerCtrl" name="ID_COLOURPICKERCTRL8" subclass="wxColourPickerCtrlMini" variable="ColourPickerCtrlDataZ" member="yes">
+													<colour>#000000</colour>
+													<tooltip>Line</tooltip>
+													<handler function="OnColourPickerCtrlDataZColourChanged" entry="EVT_COLOURPICKER_CHANGED" />
+												</object>
+												<flag>wxALL|wxALIGN_CENTER_VERTICAL</flag>
+												<border>2</border>
+											</object>
+										</object>
+										<flag>wxALL|wxEXPAND</flag>
+									</object>
+								</object>
+								<flag>wxALL|wxEXPAND</flag>
+							</object>
+						</object>
+						<flag>wxALL|wxEXPAND</flag>
+						<border>2</border>
+					</object>
+					<object class="sizeritem">
+						<object class="wxPanel" name="ID_PANEL2" subclass="SettingsPanelTicker" variable="panelTicker" member="yes" />
+						<flag>wxALL|wxEXPAND</flag>
+					</object>
+				</object>
+				<flag>wxALL|wxEXPAND</flag>
+			</object>
+			<object class="sizeritem">
+				<object class="wxPanel" name="ID_PANEL1" subclass="SettingsPanelLegendMass" variable="panelLegendMass" member="yes" />
+				<flag>wxALL|wxEXPAND</flag>
+			</object>
+			<object class="spacer">
+				<flag>wxALL|wxEXPAND</flag>
+				<option>1</option>
+			</object>
+		</object>
+	</object>
+</wxsmith>

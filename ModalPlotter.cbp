@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="ModalPlotter" />
+		<Option pch_mode="0" />
+		<Option compiler="gnu_gcc_compiler_msys2" />
+		<Option show_notes="0">
+			<notes>
+				<![CDATA[**License Note **
+Now the license decrypter looks to match the appname in addition to the key
+so that the license file cannot be used with another software.
+The decrypter looks for a word called "Compiled Word"
+the word is the app name as written in compiled time in the CMaster file. (that word could be anything, depends what was used at the time the license was generated)
+
+**bug**
+
+- when resize bigger does not track the mouse anymore (Windows only)
+
+Legend Fringes palette:
+- when removing a fringe: it re-interpolate (either by remove, or by ising the spinner).
+
+**********
+
+** add features: ***
+- validate with Abaqus for same run
+
+***main frame***
+legend dynamic to be implemented:
+  - need to capture settings for palette
+  - with palette, cycle through when its time to draw, so color can rotate
+  - draw legend on screen with the palette rotating
+
+
+**** mass matrx
+- add tracker:
+  - bubble info box
+  - vertical line, horizontal
+
+
+
+]]>
+			</notes>
+		</Option>
+		<Build>
+			<Target title="Debug">
+				<Option output="bin/Debug/ModalPlotter" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Debug/" />
+				<Option type="0" />
+				<Option compiler="gcc" />
+				<Option projectLinkerOptionsRelation="2" />
+				<Compiler>
+					<Add option="-Wall" />
+					<Add option="-g" />
+					<Add option="-Wno-unused-variable" />
+					<Add option="-Wno-unused-but-set-variable" />
+					<Add option="-std=c++17" />
+					<Add option="-fext-numeric-literals" />
+					<Add option="-D__WXDEBUG__" />
+					<Add directory="$(#wx)/lib/gcc_lib/mswud" />
+					<Add directory="general/" />
+					<Add directory="ModalPlotter" />
+					<Add directory="general" />
+				</Compiler>
+				<ResourceCompiler>
+					<Add directory="$(#wx)/lib/gcc_lib/mswud" />
+				</ResourceCompiler>
+				<Linker>
+					<Add library="libwxmsw33ud_gl.a" />
+					<Add library="libwxmsw33ud.a" />
+					<Add library="libwxregexud.a" />
+					<Add library="libwxpngd.a" />
+					<Add library="libwxjpegd.a" />
+					<Add library="libwxtiffd.a" />
+					<Add library="libwxzlibd.a" />
+					<Add library="libwxexpatd.a" />
+					<Add library="libwxwebpd.a" />
+					<Add library="lib-modalD.a" />
+					<Add directory="$(#wx)/lib/gcc_lib" />
+				</Linker>
+			</Target>
+			<Target title="Release">
+				<Option output="bin/Release/ModalPlotter" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Release/" />
+				<Option type="0" />
+				<Option compiler="gcc" />
+				<Option projectLinkerOptionsRelation="2" />
+				<Compiler>
+					<Add option="-O3" />
+					<Add option="-Wextra" />
+					<Add option="-Wall" />
+					<Add option="-fno-inline" />
+					<Add option="-Wno-invalid-pch" />
+					<Add option="-std=c++17" />
+					<Add option="-fext-numeric-literals" />
+					<Add directory="$(#wx)/lib/gcc_lib/mswu" />
+					<Add directory="general/" />
+					<Add directory="ModalPlotter" />
+					<Add directory="general" />
+				</Compiler>
+				<ResourceCompiler>
+					<Add directory="$(#wx)/lib/gcc_lib/mswu" />
+				</ResourceCompiler>
+				<Linker>
+					<Add option="-s" />
+					<Add option="-static-libstdc++" />
+					<Add option="-static-libgcc" />
+					<Add option="-static" />
+					<Add library="libwxmsw33u_gl.a" />
+					<Add library="libwxmsw33u.a" />
+					<Add library="libwxregexu.a" />
+					<Add library="libwxpng.a" />
+					<Add library="libwxjpeg.a" />
+					<Add library="libwxtiff.a" />
+					<Add library="libwxzlib.a" />
+					<Add library="libwxexpat.a" />
+					<Add library="libwxwebp.a" />
+					<Add library="lib-modal.a" />
+					<Add directory="$(#wx)/lib/gcc_lib" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-Wall" />
+			<Add option="-pipe" />
+			<Add option="-mthreads" />
+			<Add option="-std=c++17" />
+			<Add option="-fext-numeric-literals" />
+			<Add option="-fno-keep-inline-dllexport" />
+			<Add option="-include wx_pch.h" />
+			<Add option="-Wno-write-strings" />
+			<Add option="-Wno-unknown-pragmas" />
+			<Add option="-D__WXMSW__" />
+			<Add option="-DWX_PRECOMP" />
+			<Add option="-D__STD_UTF_16__" />
+			<Add option="-DwxUSE_UNICODE" />
+			<Add option="-DXERCES_STATIC_LIBRARY" />
+			<Add option="-DUSE_ICU" />
+			<Add directory="../ModalPlotter" />
+			<Add directory="../general" />
+			<Add directory="../lib-modal" />
+			<Add directory="$(#wx)/include" />
+		</Compiler>
+		<ResourceCompiler>
+			<Add directory="$(#wx)/include" />
+		</ResourceCompiler>
+		<Linker>
+			<Add option="-mthreads" />
+			<Add option="-USTRICT_ANSI" />
+			<Add library="libkernel32.a" />
+			<Add library="libuser32.a" />
+			<Add library="libgdi32.a" />
+			<Add library="libwinspool.a" />
+			<Add library="libcomdlg32.a" />
+			<Add library="libadvapi32.a" />
+			<Add library="libshell32.a" />
+			<Add library="libole32.a" />
+			<Add library="liboleaut32.a" />
+			<Add library="libuuid.a" />
+			<Add library="libcomctl32.a" />
+			<Add library="libwsock32.a" />
+			<Add library="libodbc32.a" />
+			<Add library="libws2_32.a" />
+			<Add library="libshlwapi.a" />
+			<Add library="libversion.a" />
+			<Add library="libuxtheme.a" />
+			<Add library="liboleacc.a" />
+			<Add library="libmsimg32.a" />
+			<Add library="libgdiplus.a" />
+			<Add library="libopengl32.a" />
+			<Add library="libglu32.a" />
+			<Add library="libfreeglut.a" />
+			<Add library="libxerces-c.a" />
+			<Add library="libcryptopp.a" />
+		</Linker>
+		<Unit filename="../general/BasicDialogPreferences.cpp" />
+		<Unit filename="../general/BasicDialogPreferences.h" />
+		<Unit filename="../general/BasicPanelGL.cpp" />
+		<Unit filename="../general/BasicPanelGL.h" />
+		<Unit filename="../general/BasicSettingPanel.cpp" />
+		<Unit filename="../general/BasicSettingPanel.h" />
+		<Unit filename="../general/CMasterBase.cpp" />
+		<Unit filename="../general/CMasterBase.h" />
+		<Unit filename="../general/COptionBase.cpp" />
+		<Unit filename="../general/COptionBase.h" />
+		<Unit filename="../general/OTimebin.cpp" />
+		<Unit filename="../general/OTimebin.h" />
+		<Unit filename="../general/UtilColor.cpp" />
+		<Unit filename="../general/UtilColor.h" />
+		<Unit filename="../general/UtilColorGL.cpp" />
+		<Unit filename="../general/UtilColorGL.h" />
+		<Unit filename="../general/UtilFile.cpp" />
+		<Unit filename="../general/UtilFile.h" />
+		<Unit filename="../general/UtilMath.cpp" />
+		<Unit filename="../general/UtilMath.h" />
+		<Unit filename="../general/UtilRect.cpp" />
+		<Unit filename="../general/UtilRect.h" />
+		<Unit filename="../general/UtilString.cpp" />
+		<Unit filename="../general/UtilString.h" />
+		<Unit filename="../general/constant-mat.h" />
+		<Unit filename="../general/crypto.cpp" />
+		<Unit filename="../general/crypto.h" />
+		<Unit filename="../general/inline-mat-wx.h" />
+		<Unit filename="../general/inline-mat.h" />
+		<Unit filename="../general/utilGL.cpp" />
+		<Unit filename="../general/utilGL.h" />
+		<Unit filename="../general/wxColourPickerCtrlMini.cpp" />
+		<Unit filename="../general/wxColourPickerCtrlMini.h" />
+		<Unit filename="../general/wxGLString.cpp" />
+		<Unit filename="../general/wxGLString.h" />
+		<Unit filename="../general/wxListCtrlCheckBox.cpp" />
+		<Unit filename="../general/wxListCtrlCheckBox.h" />
+		<Unit filename="../general/wxUtilFont.cpp" />
+		<Unit filename="../general/wxUtilFont.h" />
+		<Unit filename="../general/xmlxerces.cpp" />
+		<Unit filename="../general/xmlxerces.h" />
+		<Unit filename="CMaster.cpp" />
+		<Unit filename="CMaster.h" />
+		<Unit filename="COption.cpp" />
+		<Unit filename="COption.h" />
+		<Unit filename="COptionLegendData.cpp" />
+		<Unit filename="COptionLegendData.h" />
+		<Unit filename="COptionLegendFringe.cpp" />
+		<Unit filename="COptionLegendFringe.h" />
+		<Unit filename="COptionTicker.cpp" />
+		<Unit filename="COptionTicker.h" />
+		<Unit filename="DialogAbout.cpp" />
+		<Unit filename="DialogAbout.h" />
+		<Unit filename="DialogCheckSets.cpp" />
+		<Unit filename="DialogCheckSets.h" />
+		<Unit filename="DialogLegendStrokePalette.cpp" />
+		<Unit filename="DialogLegendStrokePalette.h" />
+		<Unit filename="DialogLegengPalette.cpp" />
+		<Unit filename="DialogLegengPalette.h" />
+		<Unit filename="DialogLicense.cpp" />
+		<Unit filename="DialogLicense.h" />
+		<Unit filename="DialogPreferences.cpp" />
+		<Unit filename="DialogPreferences.h" />
+		<Unit filename="ModalPlotterApp.cpp" />
+		<Unit filename="ModalPlotterApp.h" />
+		<Unit filename="ModalPlotterMain.cpp" />
+		<Unit filename="ModalPlotterMain.h" />
+		<Unit filename="ModalPlotterVersion.h" />
+		<Unit filename="PanelInputs.cpp" />
+		<Unit filename="PanelInputs.h" />
+		<Unit filename="PanelInputsFile.cpp" />
+		<Unit filename="PanelInputsFile.h" />
+		<Unit filename="PanelInputsHighlight.cpp" />
+		<Unit filename="PanelInputsHighlight.h" />
+		<Unit filename="PanelInputsLists.cpp" />
+		<Unit filename="PanelInputsLists.h" />
+		<Unit filename="SettingsPanelChart.cpp" />
+		<Unit filename="SettingsPanelChart.h" />
+		<Unit filename="SettingsPanelDynamic.cpp" />
+		<Unit filename="SettingsPanelDynamic.h" />
+		<Unit filename="SettingsPanelGeneral.cpp" />
+		<Unit filename="SettingsPanelGeneral.h" />
+		<Unit filename="SettingsPanelLegend.cpp" />
+		<Unit filename="SettingsPanelLegend.h" />
+		<Unit filename="SettingsPanelLegendDynamic.cpp" />
+		<Unit filename="SettingsPanelLegendDynamic.h" />
+		<Unit filename="SettingsPanelLegendMass.cpp" />
+		<Unit filename="SettingsPanelLegendMass.h" />
+		<Unit filename="SettingsPanelLegendPaletteGL.cpp" />
+		<Unit filename="SettingsPanelLegendPaletteGL.h" />
+		<Unit filename="SettingsPanelLegendStroke.cpp" />
+		<Unit filename="SettingsPanelLegendStroke.h" />
+		<Unit filename="SettingsPanelMass.cpp" />
+		<Unit filename="SettingsPanelMass.h" />
+		<Unit filename="SettingsPanelTicker.cpp" />
+		<Unit filename="SettingsPanelTicker.h" />
+		<Unit filename="SettingsPanelTracking.cpp" />
+		<Unit filename="SettingsPanelTracking.h" />
+		<Unit filename="resource.rc">
+			<Option compilerVar="WINDRES" />
+		</Unit>
+		<Unit filename="wxViewDynamicGL.cpp" />
+		<Unit filename="wxViewDynamicGL.h" />
+		<Unit filename="wxViewGL2D.cpp" />
+		<Unit filename="wxViewGL2D.h" />
+		<Unit filename="wxViewMassGL.cpp" />
+		<Unit filename="wxViewMassGL.h" />
+		<Unit filename="wx_pch.h">
+			<Option compile="1" />
+			<Option weight="0" />
+		</Unit>
+		<Unit filename="wxsmith/DialogAbout.wxs" />
+		<Unit filename="wxsmith/DialogCheckSets.wxs" />
+		<Unit filename="wxsmith/DialogLegendStrokePalette.wxs" />
+		<Unit filename="wxsmith/DialogLegengPalette.wxs" />
+		<Unit filename="wxsmith/DialogLicense.wxs" />
+		<Unit filename="wxsmith/DialogPreferences.wxs" />
+		<Unit filename="wxsmith/ModalPlotterframe.wxs" />
+		<Unit filename="wxsmith/PanelInputs.wxs" />
+		<Unit filename="wxsmith/PanelInputsFile.wxs" />
+		<Unit filename="wxsmith/PanelInputsHighlight.wxs" />
+		<Unit filename="wxsmith/PanelInputsLists.wxs" />
+		<Unit filename="wxsmith/SettingsPanelChart.wxs" />
+		<Unit filename="wxsmith/SettingsPanelDynamic.wxs" />
+		<Unit filename="wxsmith/SettingsPanelGeneral.wxs" />
+		<Unit filename="wxsmith/SettingsPanelLegend.wxs" />
+		<Unit filename="wxsmith/SettingsPanelLegendDynamic.wxs" />
+		<Unit filename="wxsmith/SettingsPanelLegendMass.wxs" />
+		<Unit filename="wxsmith/SettingsPanelLegendPaletteGL.wxs" />
+		<Unit filename="wxsmith/SettingsPanelLegendStroke.wxs" />
+		<Unit filename="wxsmith/SettingsPanelMass.wxs" />
+		<Unit filename="wxsmith/SettingsPanelTicker.wxs" />
+		<Unit filename="wxsmith/SettingsPanelTracking.wxs" />
+		<Extensions>
+			<AutoVersioning>
+				<Scheme minor_max="20" build_max="0" rev_max="0" rev_rand_max="10" build_times_to_increment_minor="1000" />
+				<Settings autoincrement="1" date_declarations="1" use_define="0" update_manifest="0" do_auto_increment="0" ask_to_increment="0" language="C++" svn="0" svn_directory="" header_path="ModalPlotterVersion.h" />
+				<Changes_Log show_changes_editor="0" app_title="released version %M.%m.%b of %p" changeslog_path="ChangesLog.txt" />
+				<Code header_guard="MODALPLOTTERVERSION_H" namespace="AutoVersion" prefix="" />
+			</AutoVersioning>
+			<DoxyBlocks>
+				<comment_style block="0" line="0" />
+				<doxyfile_project />
+				<doxyfile_build />
+				<doxyfile_warnings />
+				<doxyfile_output />
+				<doxyfile_dot />
+				<general />
+			</DoxyBlocks>
+			<wxsmith version="1">
+				<gui name="wxWidgets" src="ModalPlotterApp.cpp" main="ModalPlotterFrame" init_handlers="necessary" language="CPP" />
+				<resources>
+					<wxFrame wxs="wxsmith/ModalPlotterframe.wxs" src="ModalPlotterMain.cpp" hdr="ModalPlotterMain.h" fwddecl="0" i18n="1" name="ModalPlotterFrame" language="CPP" />
+					<wxDialog wxs="wxsmith/DialogAbout.wxs" src="DialogAbout.cpp" hdr="DialogAbout.h" fwddecl="0" i18n="1" name="DialogAbout" language="CPP" />
+					<wxDialog wxs="wxsmith/DialogCheckSets.wxs" src="DialogCheckSets.cpp" hdr="DialogCheckSets.h" fwddecl="0" i18n="1" name="DialogCheckSets" language="CPP" />
+					<wxDialog wxs="wxsmith/DialogLegengPalette.wxs" src="DialogLegengPalette.cpp" hdr="DialogLegengPalette.h" fwddecl="0" i18n="1" name="DialogLegengPalette" language="CPP" />
+					<wxDialog wxs="wxsmith/DialogLicense.wxs" src="DialogLicense.cpp" hdr="DialogLicense.h" fwddecl="0" i18n="1" name="DialogLicense" language="CPP" />
+					<wxDialog wxs="wxsmith/DialogPreferences.wxs" src="DialogPreferences.cpp" hdr="DialogPreferences.h" fwddecl="0" i18n="1" name="DialogPreferences" language="CPP" />
+					<wxPanel wxs="wxsmith/PanelInputs.wxs" src="PanelInputs.cpp" hdr="PanelInputs.h" fwddecl="0" i18n="1" name="PanelInputs" language="CPP" />
+					<wxPanel wxs="wxsmith/PanelInputsFile.wxs" src="PanelInputsFile.cpp" hdr="PanelInputsFile.h" fwddecl="0" i18n="1" name="PanelInputsFile" language="CPP" />
+					<wxPanel wxs="wxsmith/PanelInputsHighlight.wxs" src="PanelInputsHighlight.cpp" hdr="PanelInputsHighlight.h" fwddecl="0" i18n="1" name="PanelInputsHighlight" language="CPP" />
+					<wxPanel wxs="wxsmith/PanelInputsLists.wxs" src="PanelInputsLists.cpp" hdr="PanelInputsLists.h" fwddecl="0" i18n="1" name="PanelInputsLists" language="CPP" />
+					<wxPanel wxs="wxsmith/SettingsPanelChart.wxs" src="SettingsPanelChart.cpp" hdr="SettingsPanelChart.h" fwddecl="0" i18n="1" name="SettingsPanelChart" language="CPP" />
+					<wxPanel wxs="wxsmith/SettingsPanelDynamic.wxs" src="SettingsPanelDynamic.cpp" hdr="SettingsPanelDynamic.h" fwddecl="0" i18n="1" name="SettingsPanelDynamic" language="CPP" />
+					<wxPanel wxs="wxsmith/SettingsPanelGeneral.wxs" src="SettingsPanelGeneral.cpp" hdr="SettingsPanelGeneral.h" fwddecl="0" i18n="1" name="SettingsPanelGeneral" language="CPP" />
+					<wxPanel wxs="wxsmith/SettingsPanelLegend.wxs" src="SettingsPanelLegend.cpp" hdr="SettingsPanelLegend.h" fwddecl="0" i18n="1" name="SettingsPanelLegend" language="CPP" />
+					<wxPanel wxs="wxsmith/SettingsPanelLegendDynamic.wxs" src="SettingsPanelLegendDynamic.cpp" hdr="SettingsPanelLegendDynamic.h" fwddecl="0" i18n="1" name="SettingsPanelLegendDynamic" language="CPP" />
+					<wxPanel wxs="wxsmith/SettingsPanelLegendMass.wxs" src="SettingsPanelLegendMass.cpp" hdr="SettingsPanelLegendMass.h" fwddecl="0" i18n="1" name="SettingsPanelLegendMass" language="CPP" />
+					<wxPanel wxs="wxsmith/SettingsPanelLegendPaletteGL.wxs" src="SettingsPanelLegendPaletteGL.cpp" hdr="SettingsPanelLegendPaletteGL.h" fwddecl="0" i18n="1" name="SettingsPanelLegendPaletteGL" language="CPP" />
+					<wxPanel wxs="wxsmith/SettingsPanelMass.wxs" src="SettingsPanelMass.cpp" hdr="SettingsPanelMass.h" fwddecl="0" i18n="1" name="SettingsPanelMass" language="CPP" />
+					<wxPanel wxs="wxsmith/SettingsPanelTicker.wxs" src="SettingsPanelTicker.cpp" hdr="SettingsPanelTicker.h" fwddecl="0" i18n="1" name="SettingsPanelTicker" language="CPP" />
+					<wxPanel wxs="wxsmith/SettingsPanelTracking.wxs" src="SettingsPanelTracking.cpp" hdr="SettingsPanelTracking.h" fwddecl="0" i18n="1" name="SettingsPanelTracking" language="CPP" />
+					<wxDialog wxs="wxsmith/DialogLegendStrokePalette.wxs" src="DialogLegendStrokePalette.cpp" hdr="DialogLegendStrokePalette.h" fwddecl="0" i18n="1" name="DialogLegendStrokePalette" language="CPP" />
+					<wxPanel wxs="wxsmith/SettingsPanelLegendStroke.wxs" src="SettingsPanelLegendStroke.cpp" hdr="SettingsPanelLegendStroke.h" fwddecl="0" i18n="1" name="SettingsPanelLegendStroke" language="CPP" />
+				</resources>
+			</wxsmith>
+		</Extensions>
+	</Project>
+</CodeBlocks_project_file>
